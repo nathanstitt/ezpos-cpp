@@ -11,7 +11,6 @@
 #include "item_lookup_dialog.h"
 #include <iostream>
 #include "tmplsql/tmplsql.h"
-#include "barcode.h"
 #include <cups/cups.h>
 #include <stdio.h>
 #include <fcntl.h>

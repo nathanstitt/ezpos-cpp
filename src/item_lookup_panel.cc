@@ -183,36 +183,36 @@ item_lookup_panel::select(){
 	if ( row != rs.end() ){
 		item_id_ = atoi( row[0] );
 	} else {
-		item_lookup_dialog *dialog = new item_lookup_dialog( this,"Item not found!\nIf barcode enter corresponding ");
-		dialog->Centre();
-		dialog->ShowModal();
-		item itm = dialog->get_item();
-		delete dialog;
-		if ( itm.is_set() ) {
-			*h << "insert into item_codes ( code,item ) values ( "
-			   << tmplsql::quote( code.c_str() )
-			   << ","
-			   <<  itm.get_id()
-			   << ")";
-			std::cerr << "insert into item_codes ( code,item ) values ( "
-				  << tmplsql::quote( code.c_str() )
-				  << ","
-				  << itm.get_id()
-				  << ")";
-			if ( ! h->exec() ){
-				item_id_ = 0;
-				wxString str;
-				str << "Unable to exec!\n" << h->error_msg().c_str() << "\n";
-				wxMessageBox(str, "Error", wxICON_HAND | wxOK , this );
-			} else {
-				item_id_ = itm.get_id();
-			}
-			*h << "insert into barcodes ( code, item ) values ( "
-			   << tmplsql::quote( code.c_str() )
-			   << ","
-			   << tmplsql::quote( itm.code.c_str() )
-			   << ")"; 
-			h->exec();
+// 		item_lookup_dialog *dialog = new item_lookup_dialog( this,"Item not found!\nIf barcode enter corresponding ");
+// 		dialog->Centre();
+// 		dialog->ShowModal();
+// 		item itm = dialog->get_item();
+// 		delete dialog;
+// 		if ( itm.is_set() ) {
+// 			*h << "insert into item_codes ( code,item ) values ( "
+// 			   << tmplsql::quote( code.c_str() )
+// 			   << ","
+// 			   <<  itm.get_id()
+// 			   << ")";
+// 			std::cerr << "insert into item_codes ( code,item ) values ( "
+// 				  << tmplsql::quote( code.c_str() )
+// 				  << ","
+// 				  << itm.get_id()
+// 				  << ")";
+// 			if ( ! h->exec() ){
+// 				item_id_ = 0;
+// 				wxString str;
+// 				str << "Unable to exec!\n" << h->error_msg().c_str() << "\n";
+// 				wxMessageBox(str, "Error", wxICON_HAND | wxOK , this );
+// 			} else {
+// 				item_id_ = itm.get_id();
+// 			}
+// 			*h << "insert into barcodes ( code, item ) values ( "
+// 			   << tmplsql::quote( code.c_str() )
+// 			   << ","
+// 			   << tmplsql::quote( itm.code.c_str() )
+// 			   << ")"; 
+// 			h->exec();
 		}
 
 		std::cerr << "SQL Query failed!:\n"
