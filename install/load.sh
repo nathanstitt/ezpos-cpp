@@ -15,11 +15,6 @@ do
     esac
 done
 
-
-echo $SONO
-echo $BASE_URL
-exit 0;
-
 LINE="-------------------------------------------------"
 
 echo $LINE
