@@ -179,6 +179,7 @@ item_lookup_panel::select(){
 	tmplsql::handle h;
 	*h << "SELECT id from items where id in ( select item from item_codes where code = " << tmplsql::quote( code.c_str() ) << ")";
 	tmplsql::rdms::result_set rs = (*h).select();
+	std::cout << h->current_statement() << std::endl;
 	tmplsql::rdms::result_set::rows_iterator row = rs.begin();
 	if ( row != rs.end() ){
 		item_id_ = atoi( row[0] );
