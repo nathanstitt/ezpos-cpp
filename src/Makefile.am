@@ -20,7 +20,7 @@ inventory_panel.cc
 
 INCLUDES = -I../  -I@top_srcdir@/include 
 
-CXXFLAGS = -Wall -g $(WX_CXXFLAGS)
+AM_CXXFLAGS = -Wall -g $(WX_CXXFLAGS)
 
 LDADD = \
 $(WX_LIBS) \
