@@ -119,6 +119,7 @@ void
 sale_frame::finalize_sale(){
 	payment_dialog *payment = new payment_dialog( this , (item_grid_->total() * tax_rate ) + item_grid_->total() );
 	if ( payment->ShowModal() == wxOK ){
+		this->save_items( payment->get_method() );
 // 		if (  this->save_items( payment->get_method() ) ) {
 // 			if ( wxMessageBox("Print Receipt?",
 //                               "Print Receipt?",
