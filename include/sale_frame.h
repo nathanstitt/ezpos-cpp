@@ -16,6 +16,7 @@ class sp_ctrl_panel;
 class sp_total_panel;
 class sp_item_grid;
 
+
 // Define a new frame type: this is going to be our sale frame
 class sale_frame : public wxFrame {
 	friend class sp_ctrl_panel;
@@ -24,14 +25,21 @@ class sale_frame : public wxFrame {
 public:
 	// ctor(s)
 	sale_frame( control_frame *parent );
-
+	void update_total(double value);
 	// event handlers (these functions should _not_ be virtual)
 	void on_about(wxCommandEvent& event);
 	void on_abort(wxCommandEvent& event);
-	void on_close(wxCommandEvent& event);
+	void on_close(wxCloseEvent& event);
+
 	void new_sale();
 	void add_item();
+	void finalize_sale();
+	~sale_frame();
 private:
+	void print_recipt( const wxString& payment_method , double amount_rec);
+	bool save_items( const wxString& payment_method );
+	int payment_id( const wxString& payment );
+	void on_key(wxKeyEvent& event);
 	control_frame *parent_;
 
 	enum {
@@ -44,6 +52,7 @@ private:
 		CTRL_PANEL,
 		TOTAL_PANEL,
 		ITEM_GRID,
+		FINALIZE_SALE,
 	};
 	sp_ctrl_panel *ctrl_panel_;
 	sp_total_panel *total_panel_;

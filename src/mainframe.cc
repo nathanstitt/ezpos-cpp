@@ -51,7 +51,7 @@ mainframe::mainframe(const wxString& title)
         menu_bar->Append(menu_about, "&Help");
 
         // ... and attach this menu bar to the frame
-        SetMenuBar(menu_bar);
+        this->SetMenuBar(menu_bar);
 }
 
 void mainframe::OnQuit(wxCommandEvent& WXUNUSED(event))

@@ -20,126 +20,105 @@ namespace tmplsql {
 		    items() : table("items") { }
 
                         //! field id
-                        template< typename T = null_observer<int_t> >
-                        struct id : public field<int_t,T> {
+                        struct id : public field<int_t> {
                                 //! ctor
-                                id() : field<int_t, T >( "id","items" ) {
+                                id() : field<int_t>( "id","items" ) {
                                 }
-                                //! copy ctor
-                                id( const id& ptr) : field<int_t,T >( ptr )  { }
                                 //! clone field instance
-                                virtual id<T>* clone() const { return new id<T>( *this );  }
+                                virtual id* clone() const { return new id( *this );  }
                                 //! create new instance
-                                virtual id<T>* create() const { return new id<T>(); }
+                                virtual id* create() const { return new id(); }
 
                         };
 
 
                         //! field items_seq
-                        template< typename T = null_observer<int_t> >
-                        struct items_seq : public field<int_t,T> {
+                        struct items_seq : public field<int_t> {
                                 //! ctor
-                                items_seq() : field<int_t, T >( "items_seq","items" ) {
+                                items_seq() : field<int_t>( "items_seq","items" ) {
                                 }
-                                //! copy ctor
-                                items_seq( const items_seq& ptr) : field<int_t,T >( ptr )  { }
                                 //! clone field instance
-                                virtual items_seq<T>* clone() const { return new items_seq<T>( *this );  }
+                                virtual items_seq* clone() const { return new items_seq( *this );  }
                                 //! create new instance
-                                virtual items_seq<T>* create() const { return new items_seq<T>(); }
+                                virtual items_seq* create() const { return new items_seq(); }
 
                         };
 
 
                         //! field description
-                        template< typename T = null_observer<str_t> >
-                        struct description : public field<str_t,T> {
+                        struct description : public field<str_t> {
                                 //! ctor
-                                description() : field<str_t, T >( "description","items" ) {
+                                description() : field<str_t>( "description","items" ) {
                                 }
-                                //! copy ctor
-                                description( const description& ptr) : field<str_t,T >( ptr )  { }
                                 //! clone field instance
-                                virtual description<T>* clone() const { return new description<T>( *this );  }
+                                virtual description* clone() const { return new description( *this );  }
                                 //! create new instance
-                                virtual description<T>* create() const { return new description<T>(); }
+                                virtual description* create() const { return new description(); }
 
                         };
 
-
-                        //! field item
-                        template< typename T = null_observer<str_t> >
-                        struct item : public field<str_t,T> {
-                                //! ctor
-                                item() : field<str_t, T >( "item","items" ) {
-                                }
-                                //! copy ctor
-                                item( const item& ptr) : field<str_t,T >( ptr )  { }
-                                //! clone field instance
-                                virtual item<T>* clone() const { return new item<T>( *this );  }
-                                //! create new instance
-                                virtual item<T>* create() const { return new item<T>(); }
-
-                        };
 
                         //! field onhand
-                        template< typename T = null_observer<int_t> >
-                        struct onhand : public field<int_t,T> {
+                        struct onhand : public field<int_t> {
                                 //! ctor
-                                onhand() : field<int_t, T >( "onhand","items" ) {
+                                onhand() : field<int_t>( "onhand","items" ) {
                                 }
-                                //! copy ctor
-                                onhand( const onhand& ptr) : field<int_t,T >( ptr )  { }
                                 //! clone field instance
-                                virtual onhand<T>* clone() const { return new onhand<T>( *this );  }
+                                virtual onhand* clone() const { return new onhand( *this );  }
                                 //! create new instance
-                                virtual onhand<T>* create() const { return new onhand<T>(); }
+                                virtual onhand* create() const { return new onhand(); }
 
                         };
 
-                        //! field price
-                        template< typename T = null_observer<int_t> >
-                        struct price : public field<int_t,T> {
-                                //! ctor
-                                price() : field<int_t, T >( "price","items" ) {
-                                }
-                                //! copy ctor
-                                price( const price& ptr) : field<int_t,T >( ptr )  { }
-                                //! clone field instance
-                                virtual price<T>* clone() const { return new price<T>( *this );  }
-                                //! create new instance
-                                virtual price<T>* create() const { return new price<T>(); }
-
-                        };
 
                         //! field um
-                        template< typename T = null_observer<str_t> >
-                        struct um : public field<str_t,T> {
+                        struct um : public field<str_t> {
                                 //! ctor
-                                um() : field<str_t, T >( "um","items" ) {
+                                um() : field<str_t>( "um","items" ) {
                                 }
-                                //! copy ctor
-                                um( const um& ptr) : field<str_t,T >( ptr )  { }
                                 //! clone field instance
-                                virtual um<T>* clone() const { return new um<T>( *this );  }
+                                virtual um* clone() const { return new um( *this );  }
                                 //! create new instance
-                                virtual um<T>* create() const { return new um<T>(); }
+                                virtual um* create() const { return new um(); }
 
                         };
 
 
                         //! field inactive
-                        template< typename T = null_observer<bool_t> >
-                        struct inactive : public field<bool_t,T> {
+                        struct inactive : public field<bool_t> {
                                 //! ctor
-                                inactive() : field<bool_t, T >( "inactive","items" ) {
+                                inactive() : field<bool_t>( "inactive","items" ) {
                                 }
-                                //! copy ctor
-                                inactive( const inactive& ptr) : field<bool_t,T >( ptr )  { }
                                 //! clone field instance
-                                virtual inactive<T>* clone() const { return new inactive<T>( *this );  }
+                                virtual inactive* clone() const { return new inactive( *this );  }
                                 //! create new instance
-                                virtual inactive<T>* create() const { return new inactive<T>(); }
+                                virtual inactive* create() const { return new inactive(); }
+
+                        };
+
+
+                        //! field price
+                        struct price : public field<int_t> {
+                                //! ctor
+                                price() : field<int_t>( "price","items" ) {
+                                }
+                                //! clone field instance
+                                virtual price* clone() const { return new price( *this );  }
+                                //! create new instance
+                                virtual price* create() const { return new price(); }
+
+                        };
+
+
+                        //! field item
+                        struct item : public field<str_t> {
+                                //! ctor
+                                item() : field<str_t>( "item","items" ) {
+                                }
+                                //! clone field instance
+                                virtual item* clone() const { return new item( *this );  }
+                                //! create new instance
+                                virtual item* create() const { return new item(); }
 
                         };
 

@@ -21,47 +21,25 @@
 #ifndef _ITEM_H_
 #define _ITEM_H_
 
-#include "tables/items.h"
-#include "tmplsql/recordset.h"
+#include "wx/string.h"
 
-class item {
+struct item {
 public:
 	item( int id );
-
-	std::string get_item();
-
-	std::string get_desc();
-	bool set_desc( const std::string& desc );
-
-	int get_onhand();
-	bool set_onhand( int onhand );
-
-	std::string get_um();
-	bool set_um( const std::string& um );
-
-	bool get_inactive();
-	bool set_inactive( bool status );
-
-	double get_price();
-		
+	item();
+	bool set_id( int id );
+	bool is_set() const;
+	int get_id();
+	wxString code;
+	wxString descrip;
+	wxString onhand;
+	wxString um;
+	wxString qty;
+	wxString price;
 private:
-	
-	// various database fields used
-	typedef boost::tuple<
-		tmplsql::tables::items::description<>,
-		tmplsql::tables::items::onhand<>,
-		tmplsql::tables::items::um<>,
-		tmplsql::tables::items::inactive<>,
-		tmplsql::tables::items::price<>,
-	        tmplsql::tables::items::item<>
-	> tuple_type;
-	tmplsql::tables::items::id<> where_;
-	tmplsql::recordset<tuple_type> rs;
-
 	int id_;
+	bool is_set_;
 };
-
-
 
 #endif // _ITEM_H_
 

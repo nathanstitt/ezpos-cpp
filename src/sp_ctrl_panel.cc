@@ -14,8 +14,6 @@ sp_ctrl_panel::sp_ctrl_panel( sale_frame *parent,int id ) :
 	wxPanel( parent,id ),
 	parent_(parent)
 {
-
-
 	wxLayoutConstraints *c = new wxLayoutConstraints;
 	c->centreX.SameAs( this,wxCentreX );
 	c->top.SameAs(this, wxTop,20 );
@@ -34,7 +32,14 @@ sp_ctrl_panel::sp_ctrl_panel( sale_frame *parent,int id ) :
 	add_item_ = new wxButton(this,ADD_ITEM,"Add Item ( F9 )");
 	add_item_->SetConstraints(c);
 
+	c = new wxLayoutConstraints;
+	c->centreX.SameAs( this,wxCentreX );
+	c->top.SameAs(this, wxTop,100 );
+	c->width.PercentOf( this,wxWidth,65 );
+	c->height.AsIs();
 
+	finalize_sale_ = new wxButton(this,FINALIZE_SALE,"Finalize Sale ( F12 )");
+	finalize_sale_->SetConstraints(c);
 
 	this->SetAutoLayout( TRUE );
 
@@ -46,9 +51,29 @@ sp_ctrl_panel::new_sale(wxCommandEvent& WXUNUSED(event)){
 }
 
 void
+sp_ctrl_panel::finalize_sale(wxCommandEvent& WXUNUSED(event)){
+	parent_->finalize_sale();
+}
+
+void
 sp_ctrl_panel::add_item(wxCommandEvent& WXUNUSED(event)){
 	parent_->add_item();
 }
+
+
+
+void
+sp_ctrl_panel::on_key( wxKeyEvent& event ){
+	switch ( event.KeyCode() ) 
+		{
+		case '~':
+			parent_->add_item();
+			break;
+		default:
+			event.Skip();
+		}
+}
+
 
 // the event tables connect the wxWindows events with the functions (event
 // handlers) which process them. It can be also done at run-time, but for the
@@ -56,4 +81,8 @@ sp_ctrl_panel::add_item(wxCommandEvent& WXUNUSED(event)){
 BEGIN_EVENT_TABLE(sp_ctrl_panel, wxPanel)
 	EVT_BUTTON(NEW_SALE, sp_ctrl_panel::new_sale )
 	EVT_BUTTON(ADD_ITEM, sp_ctrl_panel::add_item )
+	EVT_BUTTON(FINALIZE_SALE,sp_ctrl_panel::finalize_sale )
+	EVT_KEY_DOWN( sp_ctrl_panel::on_key )
 END_EVENT_TABLE()
+
+

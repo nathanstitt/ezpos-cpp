@@ -18,62 +18,46 @@
  */
 
 #include "item.h"
+#include "tmplsql/rdms.h"
 
 item::item( int id ) :
-	rs( tmplsql::tables::items() ),
-	id_ ( id )
+	id_ ( id ),
+	is_set_(false)
 {
-	where_.set( id_ );
-	rs.exec( &where_ );
-	assert ( rs.size() );
+	this->set_id( id );
 }
 
-std::string
-item::get_desc(){
-	return rs.front()->field<0>()->get();
-}
+
+
+item::item() :
+	is_set_(false)
+{ }
+
 bool
-item::set_desc( const std::string& desc ){
-	return rs.front()->field<0>()->set( desc );
+item::is_set() const{
+	return is_set_;
 }
-
 
 int
-item::get_onhand(){
-	return rs.front()->field<1>()->get();
+item::get_id(){
+	return id_;
 }
 bool
-item::set_onhand( int onhand ){
-	return rs.front()->field<1>()->set( onhand );
-}
-
-
-std::string
-item::get_um(){
-	return rs.front()->field<2>()->get();
-}
-bool
-item::set_um( const std::string& um ){
-	return rs.front()->field<2>()->set( um );
-}
-
-
-bool
-item::get_inactive(){
-	return rs.front()->field<3>()->get();
-}
-bool
-item::set_inactive( bool status ){
-	return rs.front()->field<3>()->set( status );
-}
-
-double
-item::get_price(){
-	return rs.front()->field<4>()->get();
-}
-
-
-std::string
-item::get_item(){
-	return rs.front()->field<5>()->get();
+item::set_id( int id ){
+	tmplsql::handle h;
+	*h << "select code,descrip,onhand,um,price from items where id=" << id;
+	bool ret_val = false;
+	tmplsql::rdms::result_set rs = (*h).select();
+	tmplsql::rdms::result_set::rows_iterator row = rs.begin();
+	if ( row != rs.end() ){
+		code = row[0];
+		descrip = row[1];
+		onhand = row[2];
+		um=row[3];
+		price=row[4];
+		is_set_ = ret_val = true;
+	} else {
+		std::cerr << "Unable to find item id # " << id << " with qty greater than 0" << std::endl;
+	}
+	return ret_val;
 }

@@ -20,7 +20,7 @@ public:
 	control_frame();
 
 	// event handlers (these functions should _not_ be virtual)
-	void on_quit(wxCommandEvent& event);
+	void on_quit(wxCommandEvent& event); 
 	void on_about(wxCommandEvent& event);
 	void on_ring_sale(wxCommandEvent& event);
 private:

@@ -20,33 +20,27 @@ namespace tmplsql {
 		    item_codes() : table("item_codes") { }
 
                         //! field code
-                        template< typename T = null_observer<str_t> >
-                        struct code : public field<str_t,T> {
+                        struct code : public field<str_t> {
                                 //! ctor
-                                code() : field<str_t, T >( "code","item_codes" ) {
+                                code() : field<str_t>( "code","item_codes" ) {
                                 }
-                                //! copy ctor
-                                code( const code& ptr) : field<str_t,T >( ptr )  { }
                                 //! clone field instance
-                                virtual code<T>* clone() const { return new code<T>( *this );  }
+                                virtual code* clone() const { return new code( *this );  }
                                 //! create new instance
-                                virtual code<T>* create() const { return new code<T>(); }
+                                virtual code* create() const { return new code(); }
 
                         };
 
 
                         //! field item
-                        template< typename T = null_observer<int_t> >
-                        struct item : public field<int_t,T> {
+                        struct item : public field<int_t> {
                                 //! ctor
-                                item() : field<int_t, T >( "item","item_codes" ) {
+                                item() : field<int_t>( "item","item_codes" ) {
                                 }
-                                //! copy ctor
-                                item( const item& ptr) : field<int_t,T >( ptr )  { }
                                 //! clone field instance
-                                virtual item<T>* clone() const { return new item<T>( *this );  }
+                                virtual item* clone() const { return new item( *this );  }
                                 //! create new instance
-                                virtual item<T>* create() const { return new item<T>(); }
+                                virtual item* create() const { return new item(); }
 
                         };
 

@@ -11,12 +11,12 @@
 
 
 #include "item_lookup_panel.h"
+
 #include <wx/layout.h>
 #include <wx/listctrl.h>
 #include <iostream>
 #include <vector>
-
-
+#include <stdlib.h>
 
 class item_lookup_text_ctrl : public wxTextCtrl {
 public:
@@ -37,7 +37,7 @@ public:
 		} else {
 			event.Skip();
 		}
-		std::cout << this->GetValue() << "\n";
+
 	}
 private:
         item_lookup_panel   *parent_;
@@ -69,7 +69,7 @@ public:
 			col1 = width * (int) .33;
 			col2 = width - col1 - 110;
 		}
-		std::cout << "Width : " << width << " " << col1 << " " << col2 << std::endl;
+
 		this->SetColumnWidth(0, col1 );
 		this->SetColumnWidth(1, col2 );
 		event.Skip();
@@ -88,7 +88,6 @@ public:
 	}
 
 	void on_select( wxListEvent& event) {
-		std::cout << event.GetIndex() << " selected\n";
 		parent_->list_selected( event.GetIndex() );
 	}
 
@@ -107,7 +106,6 @@ END_EVENT_TABLE()
 
 item_lookup_panel::item_lookup_panel( item_lookup_dialog *parent ) :
 	wxPanel( parent,-1 ),
-	rs( tmplsql::tables::item_codes() ),
 	parent_(parent),
 	item_id_( 0 )
 {
@@ -142,35 +140,47 @@ item_lookup_panel::item_lookup_panel( item_lookup_dialog *parent ) :
 void
 item_lookup_panel::select_list(){
 	list_ctrl_->SetFocus();
+//  doesn't work!
+// 	wxListItem flags;
+// 	flags.m_itemId = 0;
+// 	flags.m_mask = wxLIST_MASK_STATE;
+// 	flags.m_state = wxLIST_STATE_FOCUSED;
+// 	list_ctrl_->SetItem( flags );
 }
 
 void
 item_lookup_panel::select(){
-	if ( this->select_current() ){
-		item_id_ = rs.front()->field<0>()->get();
+	wxString code = item_ctrl_->GetValue().Upper();
+	if ( code.GetChar(0) == '~' ) {
+		code = code.Mid(1);
 	}
-	std::cout << "select called\n";
+	*h << "SELECT id from items where id in ( select item from item_codes where code = " << tmplsql::rdms::quote( code.c_str(),true ) << ")";
+	tmplsql::rdms::result_set rs = (*h).select();
+	tmplsql::rdms::result_set::rows_iterator row = rs.begin();
+	if ( row != rs.end() ){
+		item_id_ = atoi( row[0] );
+	} else {
+		std::cerr << "SQL Query failed!:\n"
+			  << "SELECT id from items where id in ( select item from item_codes where code = " 
+			  << tmplsql::rdms::quote( code.c_str(),true ) << ")\n";
+	}
 	parent_->Close();
 }
 
 void
 item_lookup_panel::refresh(){
-	std::cout << "refresh called\n";
 	list_ctrl_->DeleteAllItems();
-	tmplsql::sql_ptr sql;
-	(*sql) << "SELECT code,(select description from items where items.id = item_codes.item) from item_codes where code like '"
-	       << tmplsql::rdms::quote( item_ctrl_->GetValue().c_str(),false ) << "%'  order by code limit 30";
-	typedef std::list< std::vector<std::string>* >  results_t;
-	results_t results;
-	tmplsql::rdms::selector<results_t> selecter( sql );
-	std::pair<int,int> res_count = selecter.exec( results );
 
-	std::cout << "found: " << res_count.first << " rows and " << res_count.second << " columns\n";
-	for ( results_t::iterator row = results.begin(); results.end() != row; row++ ){
-		std::cout << "Inserting: " << (*(*row))[0] << ":" << (*(*row))[1] << std::endl;
-		long index = list_ctrl_->InsertItem( list_ctrl_->GetItemCount(),  (*(*row))[0].c_str() );
+	*h  << "SELECT code,(select descrip from items where items.id = item_codes.item) from item_codes where code like '"
+	    << tmplsql::rdms::quote( item_ctrl_->GetValue().Upper().c_str(),false ) << "%'  order by code limit 30";
+
+	tmplsql::rdms::result_set rs = (*h).select();
+
+	for ( tmplsql::rdms::result_set::rows_iterator row = rs.begin(); row != rs.end(); row++ ){
+
+		long index = list_ctrl_->InsertItem( list_ctrl_->GetItemCount(), row[0] );
 		if ( index != -1 )
-			list_ctrl_->SetItem( index , 1, (*(*row))[1].c_str() );
+			list_ctrl_->SetItem( index , 1, row[1] );
 	}
 
 }
@@ -187,7 +197,6 @@ item_lookup_panel::list_selected( long index ){
 	li.m_itemId = index;
 	list_ctrl_->GetItem( li );
 
-	std::cout << "Getting info on " << li.m_itemId << " " << li.m_text << "\n";
 	item_ctrl_->SetValue( li.m_text );
 }
 
@@ -196,11 +205,3 @@ item_lookup_panel::get_item_id(){
 	return item_id_;
 }
 
-bool
-item_lookup_panel::select_current(){
-	
-	tmplsql::tables::item_codes::code<> where;
-	where.set(  item_ctrl_->GetValue().c_str() );
-	return rs.exec( &where );
-
-}

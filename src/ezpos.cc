@@ -26,7 +26,7 @@
 #include "wx/msgdlg.h"
 
 
-
+#include "tmplsql/rdms.h"
 #include "item.h"
 #include "utils/log.h"
 #include "control_frame.h"
@@ -74,9 +74,10 @@ IMPLEMENT_APP(ezpos)
 	utils::log_control::initialize_logging( std::cout,LOG_DEBUG );
 	tmplsql::rdms::connection_string cs;
 	cs.dbname = "ezpos";
-	cs.host = "postgres";
-	tmplsql::rdms::initialize( 2, cs );
-
+	cs.host = "";
+	tmplsql::rdms::initialize( cs,4 );
+	tmplsql::handle sql;
+	std::cout << "Connection status: " << sql.valid() << std::endl;
         // Create the main application window
         control_frame *frame = new control_frame();
 

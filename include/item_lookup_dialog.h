@@ -12,7 +12,6 @@
 
 #include "wx/wx.h"
 #include "item_lookup_panel.h"
-#include <boost/shared_ptr.hpp>
 #include "item.h"
 
 class item_lookup_panel;
@@ -21,7 +20,7 @@ class item_lookup_dialog : public wxDialog {
 
 public:
 	item_lookup_dialog(wxWindow *parent);
-	boost::shared_ptr<item> get_item();
+	item get_item();
 private:
 
 	item_lookup_panel *panel_;

@@ -12,30 +12,73 @@
 #include <iostream>
 #include <wx/valtext.h>
 
-struct cell_editor : public wxGridCellNumberEditor  {
-	cell_editor( sp_item_grid *parent,boost::shared_ptr<item> item ) :
- 		item_(item),
+struct int_cell_editor : public wxGridCellNumberEditor  {
+	int_cell_editor( sp_item_grid *parent ) :
 		parent_(parent)
 	{
-
+		std::cout << this << " brought to life\n";
 	}
+
+	virtual void BeginEdit(int row, int col, wxGrid* grid){
+		Text()->SetValue(wxEmptyString);
+		Text()->SetInsertionPointEnd();
+		Text()->SetFocus();
+       	}
 
    	virtual bool EndEdit(int row, int col, wxGrid* grid) {
-		long curval;
-		Text()->GetValue().ToLong(&curval);
- 		long orig;
- 		grid->GetCellValue( row, col ).ToLong( &orig );
- 		double dif = ( item_->get_price() * curval ) -  ( item_->get_price() * orig );
- 		grid->SetCellValue( row, 5, wxString::Format("%.2f", item_->get_price() * curval ) ); 
- 		parent_->increment( dif );
-		return wxGridCellNumberEditor::EndEdit( row,col,grid );
+		bool ret_val = wxGridCellNumberEditor::EndEdit( row,col,grid );
+ 		parent_->update_total();
+		return ret_val;
 	}
-
-	boost::shared_ptr<item> item_;
+	virtual ~int_cell_editor(){
+		std::cout << this << " going bye-bye\n";
+	}
 	sp_item_grid *parent_;
 	
 };
 
+struct float_cell_editor : public wxGridCellFloatEditor {
+	float_cell_editor( sp_item_grid *parent ) :
+		wxGridCellFloatEditor(2,2),
+		parent_(parent)
+	{
+		this->SetParameters("2,0");
+	}
+
+	virtual void BeginEdit(int row, int col, wxGrid* grid){
+                Text()->SetValue(wxEmptyString);
+                Text()->SetInsertionPointEnd();
+                Text()->SetFocus();
+
+//		wxString sValue = grid->GetTable()->GetValue(row, col);
+//		sValue.Format(wxT("%0.2f") );
+//		DoBeginEdit(sValue );
+
+		//	Text()->SetValue(wxEmptyString);
+	// 	Text()->SetInsertionPointEnd();
+// 		Text()->SetFocus();
+       	}
+
+   	virtual bool EndEdit(int row, int col, wxGrid* grid) {
+		
+		double value;
+		if ( Text()->GetValue().ToDouble(&value) ) {
+			grid->GetTable()->SetValue(row, col, wxString::Format(wxT("%0.2f"), value));
+			parent_->update_total();
+			return TRUE;
+		} else {
+			return FALSE;
+		}
+
+
+// 		bool ret_val = wxGridCellFloatEditor::EndEdit( row,col,grid );
+
+
+		//return ret_val;
+	}
+
+	sp_item_grid *parent_;
+};
 
 
 struct pv_item_grid : public wxGrid {
@@ -46,29 +89,70 @@ struct pv_item_grid : public wxGrid {
 
 	sp_item_grid *parent_;
 
-
 	void on_size( wxSizeEvent& event ) {
 		int width = parent_->GetClientSize().GetWidth();
 		std::cout << "Width: " << width << " " << this->GetClientSize().GetWidth() << "\n";
 
-		this->SetColSize( 0, width * .2 );
-		this->SetColSize( 1, width * .4 );
-		this->SetColSize( 2, width * .1 );
-		this->SetColSize( 3, width * .08 );
-		this->SetColSize( 4, width * .08 );
-		this->SetColSize( 5, width * .12 );
+		this->SetColSize( 0, (int)(width * .2 ) );
+		this->SetColSize( 1, (int)(width * .4 ) );
+		this->SetColSize( 2, (int)(width * .1 ) );
+		this->SetColSize( 3, (int)(width * .08 ) );
+		this->SetColSize( 4, (int)(width * .08 ) );
+		this->SetColSize( 5, (int)(width * .12 ) );
 
 		event.Skip();
 
 	}
 
+	void on_key( wxKeyEvent& event ) {
+		switch ( event.KeyCode() ) 
+			{
+
+			case WXK_NUMPAD_ADD:
+				{
+					int row = this->GetGridCursorRow();
+					wxString val = this->GetCellValue(row,4);
+					if ( ! val.empty() ) {
+						long qty;
+						val.ToLong(&qty);
+						++qty;
+						this->SetCellValue( row,4, wxString::Format("%i",qty ) );
+						parent_->update_total();
+					}
+				}
+				break;
+			case WXK_NUMPAD_SUBTRACT:
+				{
+					int row = this->GetGridCursorRow();
+					wxString val = this->GetCellValue(row,4);
+					if ( ! val.empty() ) {
+						long qty;
+						val.ToLong(&qty);
+						--qty;
+						this->SetCellValue( row,4, wxString::Format("%i",qty ) );
+						parent_->update_total();
+					}
+
+				}
+				break;
+			case '~':
+				parent_->add_item();
+				break;
+			default:
+				event.Skip();
+			}
+	}
 	DECLARE_EVENT_TABLE();
 };
 
 
-BEGIN_EVENT_TABLE( pv_item_grid, wxGrid)
+BEGIN_EVENT_TABLE( pv_item_grid, wxGrid )
  	EVT_SIZE( pv_item_grid::on_size )
+	EVT_KEY_DOWN( pv_item_grid::on_key )
 END_EVENT_TABLE()
+
+
+
 
 sp_item_grid::sp_item_grid( sale_frame *parent,int id ) :
 	wxPanel( parent,id ),
@@ -79,29 +163,6 @@ sp_item_grid::sp_item_grid( sale_frame *parent,int id ) :
 	// Then we call CreateGrid to set the dimensions of the grid
 	// (100 rows and 10 columns in this example)
 	grid_->CreateGrid( 0,6  );
-
-	// We can set the sizes of individual rows and columns
-	// in pixels
-
-// 	// And set grid cell contents as strings
-// 	grid_->SetCellValue( 0, 0, "wxGrid is good" );
-
-// 	// We can specify that some cells are read-only
-// 	grid_->SetCellValue( 0, 3, "This is read-only" );
-// 	grid_->SetReadOnly( 0, 3 );
-
-// 	// Colours can be specified for grid cell contents
-// 	grid_->SetCellValue(3, 3, "green on grey");
-// 	grid_->SetCellTextColour(3, 3, *wxGREEN);
-// 	grid_->SetCellBackgroundColour(3, 3, *wxLIGHT_GREY);
-
-// 	// We can specify the some cells will store numeric 
-// 	// values rather than strings. Here we set grid column 5 
-// 	// to hold floating point values displayed with width of 6 
-// 	// and precision of 2
-// 	grid_->SetColFormatFloat(5, 6, 2);
-// 	grid_->SetCellValue(0, 6, "3.1415");
-
 	grid_->SetLabelSize(wxVERTICAL, 0);
  	grid_->SetLabelSize(wxHORIZONTAL, 20);
 	grid_->SetColLabelValue(0, "Item");
@@ -117,58 +178,118 @@ sp_item_grid::sp_item_grid( sale_frame *parent,int id ) :
 	c->top.SameAs( this, wxTop );
 	c->bottom.SameAs( this, wxBottom );
 	grid_->SetConstraints(c);
-
 	this->SetAutoLayout( TRUE );
+}
 
+double
+sp_item_grid::total(){
+
+	double total = 0;
+	for ( int row = 0; row < grid_->GetNumberRows(); row++ ){
+		long qty;
+		if ( grid_->GetCellValue(row,4).ToLong( &qty ) ){
+			double price;
+			if ( grid_->GetCellValue(row,3).ToDouble( &price ) ){
+				grid_->SetCellValue( row, 5, wxString::Format("%.2f",price*qty ) );
+				total+=price*qty;
+			}
+		}
+	}
+	return total;
+}
+
+
+void
+sp_item_grid::update_total(){
+	double total = 0;
+	for ( int row = 0; row < grid_->GetNumberRows(); row++ ){
+		long qty;
+		if ( grid_->GetCellValue(row,4).ToLong( &qty ) ){
+			double price;
+			if ( grid_->GetCellValue(row,3).ToDouble( &price ) ){
+				grid_->SetCellValue( row, 5, wxString::Format("%.2f",price*qty ) );
+				total+=price*qty;
+			}
+		}
+	}
+	parent_->update_total( total );
+}
+
+sp_item_grid::items_t
+sp_item_grid::get_items(){
+	items_t items;
+	for ( int row = 0; row < grid_->GetNumberRows(); row++ ){
+		item i;
+		i.code =  grid_->GetCellValue(row,0);
+		i.descrip = grid_->GetCellValue(row,1);
+		i.um = grid_->GetCellValue(row,2);
+		i.price = grid_->GetCellValue(row,3);
+		i.qty = grid_->GetCellValue(row,4);
+		items.push_back(i);
+	}
+	return items;
+}
+
+int
+sp_item_grid::num_items(){
+	return grid_->GetNumberRows();
 }
 
 void
-sp_item_grid::increment(double dif ) {
-	std::cout << "Incrementing by: " << dif << std::endl;
-	parent_->total_panel_->increment(dif);
+sp_item_grid::add_item(){
+	parent_->add_item();
 }
 
-void
-sp_item_grid::add_item( boost::shared_ptr<item> item ){
-	assert (  item.get() );
-	std::cout << "Adding item: " << item->get_item() << "\n";
-	//	items_.push_back( item );
-	std::cout << "Added item: " << item->get_item() << "\n";
-	cell_editor *ce = new cell_editor( this,item );
 
-	items_.push_back( item );
+void
+sp_item_grid::add_item( const item& itm ){
+	assert (  itm.is_set() );
+	std::cout << "Adding item: " << itm.code << " price is: " << itm.price << "\n";
+
+
 	grid_->AppendRows();
-	int row = items_.size()-1;
 
-	grid_->SetCellValue( row, 0, item->get_item().c_str() );
+	int row = grid_->GetNumberRows() - 1;
+
+	grid_->SetCellValue( row, 0, itm.code );
 	grid_->SetReadOnly( row, 0,true );
 
-	grid_->SetCellValue( row, 1, item->get_desc().c_str() );
+	grid_->SetCellValue( row, 1, itm.descrip );
 	grid_->SetReadOnly( row, 1,true );
 
-	grid_->SetCellValue( row, 2, item->get_um().c_str() );
+	grid_->SetCellValue( row, 2, itm.um );
 	grid_->SetReadOnly( row, 2,true );
 
-	grid_->SetCellValue( row, 3,  wxString::Format("%.2f",item->get_price() ) );
+	double price;
+	if ( ! itm.price.ToDouble(&price) ){
+		wxString str;
+		str << "Couln't convert price " << itm.price << " to double\n";
+		wxMessageBox(str, "Error", wxICON_HAND | wxOK , this );
+	}
+
+	grid_->SetCellValue( row, 3,  wxString::Format("%.2f", price ) );
 	grid_->SetCellAlignment(wxALIGN_RIGHT,row,3);
-	grid_->SetReadOnly( row, 3,true );
+	grid_->SetCellEditor( row,3,new float_cell_editor( this ) );
+
 
 	grid_->SetCellValue( row, 4, "1" );
 	grid_->SetCellAlignment(wxALIGN_RIGHT,row,4);
-	grid_->SetCellEditor( row, 4, ce);
 
-	grid_->SetCellValue( row, 5, wxString::Format("%.2f",item->get_price() ) ); 
+	grid_->SetCellEditor( row, 4, new int_cell_editor( this ) );
+	
+	grid_->SetCellValue( row, 5, wxString::Format("%.2f",price ) );
 	grid_->SetCellAlignment(wxALIGN_RIGHT,row,5);
 	grid_->SetReadOnly( row, 5,true );
 
-	parent_->total_panel_->increment( item->get_price() );
 	grid_->SetGridCursor( row, 4);
 
 	grid_->ForceRefresh();
+	this->update_total();
 }
 
 void
 sp_item_grid::clear(){
-	items_.clear();
+
 	grid_->DeleteRows(0, grid_->GetNumberRows() );
+	this->update_total();
 }

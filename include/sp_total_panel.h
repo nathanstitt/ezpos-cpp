@@ -12,13 +12,11 @@
 class sp_total_panel : public wxPanel {
 public:
 	sp_total_panel( sale_frame *parent,int id );
-	void zero_out();
-	void increment( double val );
-	void deincrement( double val );
+	void set_value( double value );
 private:
-	void set();
+	void on_key(wxKeyEvent& event);
 	sale_frame *parent_;
 	wxStaticText *total_;
-	double value_;
+	DECLARE_EVENT_TABLE();
 
 };

@@ -12,9 +12,9 @@
 #include "item_lookup_dialog.h"
 #include "wx/wx.h"
 #include <wx/panel.h>
+#include "tmplsql/handle.h"
 
-#include "tables/item_codes.h"
-#include "tmplsql/tmplsql.h"
+
 
 
 class item_lookup_dialog;
@@ -35,19 +35,12 @@ private:
 		Item_Ctrl,
 	};
 
-	// various database fields used
-	typedef boost::tuple<
-		tmplsql::tables::item_codes::item<>
-	> tuple_type;
-
-	tmplsql::recordset<tuple_type> rs;
-
 	item_lookup_dialog *parent_;
 	item_lookup_text_ctrl *item_ctrl_;
 	item_lookup_list_ctrl *list_ctrl_;
 	int item_id_;
+	tmplsql::handle h;
 
-	bool select_current();
 	//	DECLARE_EVENT_TABLE();
 };
 

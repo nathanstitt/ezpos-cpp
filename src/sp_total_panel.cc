@@ -9,63 +9,58 @@
 #include "sp_total_panel.h"
 #include "wx/string.h"
 
+static const double tax_rate = .06725;
 
 sp_total_panel::sp_total_panel( sale_frame *parent,int id ) :
 	wxPanel( parent,id ),
-	parent_(parent),
-	value_(0)
+	parent_(parent)
 {
-	wxStaticText *tot = new wxStaticText(this,-1,"Total:",wxDefaultPosition,wxDefaultSize,wxALIGN_RIGHT | wxST_NO_AUTORESIZE );
 
-	wxLayoutConstraints *c = new wxLayoutConstraints;
-	c->left.SameAs( this,wxLeft );
-	c->right.PercentOf( this,wxWidth,50);
-	c->top.SameAs(this,wxTop,20);
-	c->bottom.PercentOf(this,wxHeight,30);
-	tot->SetConstraints(c);
-
-	tot->SetForegroundColour(*wxGREEN);
-	tot->SetFont(wxFont(48, wxDEFAULT, wxNORMAL, wxBOLD) );
-
+	wxLayoutConstraints *c;
 
 	c = new wxLayoutConstraints;
-	c->centreX.SameAs( this,wxCentreX );
-	c->top.SameAs(tot,wxBottom,20 );
-	c->width.PercentOf( this,wxWidth,75 );
-	c->height.PercentOf( this,wxWidth,75 );
+	c->right.PercentOf( this,wxWidth,35 );
+	c->bottom.SameAs(this,wxBottom,5 );
+	c->left.SameAs(this,wxLeft,5);
+	c->top.SameAs(this,wxTop,5);
+	wxStaticText *label = new wxStaticText(this,-1,"Sub:\nTax:\nTot:",wxDefaultPosition,wxDefaultSize,wxALIGN_LEFT | wxST_NO_AUTORESIZE );
+	label->SetForegroundColour(*wxGREEN);
+	label->SetFont(wxFont(36, wxDEFAULT, wxNORMAL, wxBOLD) );
+	label->SetConstraints(c);
 
-	total_ = new wxStaticText(this,-1,"0.00",wxDefaultPosition,wxDefaultSize,wxALIGN_RIGHT | wxST_NO_AUTORESIZE );
+	c = new wxLayoutConstraints;
+	c->left.PercentOf( this,wxWidth,35 );
+	c->bottom.SameAs(this,wxBottom,5 );
+	c->right.SameAs(this,wxRight,5);
+	c->top.SameAs(this,wxTop,5);
+	total_ = new wxStaticText(this,-1,"0.00\n0.00\n0.00",wxDefaultPosition,wxDefaultSize,wxALIGN_RIGHT| wxST_NO_AUTORESIZE );
+	total_->SetForegroundColour(*wxGREEN);
+	total_->SetFont(wxFont(36, wxDEFAULT, wxNORMAL, wxBOLD) );
 	total_->SetConstraints(c);
 
-	total_->SetForegroundColour(*wxGREEN);
-	total_->SetFont(wxFont(48, wxDEFAULT, wxNORMAL, wxBOLD) );
-
 	this->SetBackgroundColour(*wxBLACK);
-
 	this->SetAutoLayout( TRUE );
-
-
 }
 
 void
-sp_total_panel::zero_out(){
-	value_ = 0;
+sp_total_panel::set_value( double value ){
+	total_->SetLabel( wxString::Format("%.2f\n%.2f\n%.2f",value,( value * tax_rate ) , value + ( value * tax_rate ) ) );
 }
 
 void
-sp_total_panel::set(){
-	total_->SetLabel( wxString::Format("%.2f",value_) );
+sp_total_panel::on_key(wxKeyEvent& event){
+	switch ( event.KeyCode() ) 
+		{
+		case '~':
+			parent_->add_item();
+			break;
+		default:
+			event.Skip();
+		}
 }
 
-void
-sp_total_panel::increment( double val ){
-	value_ += val;
-	this->set();
-}
 
-void
-sp_total_panel::deincrement( double val ){
-	value_ -= val;
-	this->set();
-}
 
+BEGIN_EVENT_TABLE( sp_total_panel, wxPanel )
+	EVT_KEY_DOWN( sp_total_panel::on_key )
+END_EVENT_TABLE()

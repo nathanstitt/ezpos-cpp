@@ -19,11 +19,11 @@ item_lookup_dialog::item_lookup_dialog( wxWindow *parent ) :
 }
 
 
-boost::shared_ptr<item>
+item
 item_lookup_dialog::get_item(){
 	if ( panel_->get_item_id() ) {
-		return  boost::shared_ptr<item>( new item( panel_->get_item_id() ) );
+		return item( panel_->get_item_id() );
 	} else {
-		return boost::shared_ptr<item>();
+		return item();
 	}
 }
