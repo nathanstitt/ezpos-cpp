@@ -13,6 +13,6 @@ namespace def {
 
 	static const char* drawer_port = "/dev/lp0";
 
-	static const char drawer_char = ':';
+	static const char drawer_char = '\0';
 
 }

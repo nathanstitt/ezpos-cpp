@@ -25,8 +25,8 @@
 #include "wx/wx.h"
 item::item( int id ) :
 	id_ ( id ),
-	is_set_(false),
-	qty( 0 )
+	qty( 0 ),
+	is_set_(false)
 {
 	this->set_id( id );
 }
@@ -34,8 +34,8 @@ item::item( int id ) :
 
 
 item::item() :
-	is_set_(false),
-	qty( 0 )
+	qty( 0 ),
+	is_set_(false)
 { }
 
 bool

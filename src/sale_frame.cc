@@ -118,8 +118,11 @@ void
 sale_frame::finalize_sale(){
 	payment_dialog *payment = new payment_dialog( this , (item_grid_->total() * def::tax_rate ) + item_grid_->total() );
 	if ( payment->ShowModal() == wxOK ){
-		
-		this->save_items( payment->get_method() );
+		wxString method = payment->get_method();
+		this->save_items( method  );
+		if (  method == "CASH" ){
+			this->open_drawer();
+		}
 // 		if (  this->save_items( payment->get_method() ) ) {
 // 			if ( wxMessageBox("Print Receipt?",
 //                               "Print Receipt?",
@@ -145,7 +148,7 @@ sale_frame::save_items( const wxString& payment_method ){
 
  	*sql << "insert into sales ( payment_method ) values ( " << payment << " )";
 
-	std::cout << sql->current_statement() << std::endl;
+	//	std::cout << sql->current_statement() << std::endl;
 
 	sql->exec();
 
@@ -164,7 +167,7 @@ sale_frame::save_items( const wxString& payment_method ){
 		sql->precision(2);
 		*sql << tmplsql::quote( item->price * def::tax_rate );
 		*sql << " )";
-		std::cout << sql->current_statement() << std::endl;
+		//		std::cout << sql->current_statement() << std::endl;
 		sql->exec();
 	}
 
@@ -271,9 +274,9 @@ void
 sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 
 	sp_item_grid::items_t items = item_grid_->get_items();
-	std::cout << "Printing" << std::endl;
-	//	std::ofstream fout( def::printer_port, std::ios::app );
-	std::ofstream fout( "print.txt" );
+	//	std::cout << "Printing" << std::endl;
+	std::ofstream fout( def::printer_port, std::ios::app );
+	// std::ofstream fout( "print.txt" );
 	
 	double total = 0;
 	if ( fout ) {
