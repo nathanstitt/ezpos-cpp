@@ -2,7 +2,7 @@
 
 
 SONO=
-BASE_URL="http://server.office.allmed.net/sbt"
+BASE_URL="http://server.office.allmed.net/sbt/ARDATA1/ARINVT01.DBF"
 while getopts u:s: opt
 do
     case "$opt" in
@@ -18,14 +18,16 @@ done
 LINE="-------------------------------------------------"
 
 echo $LINE
-echo "Now downloading: $BASE_URL/ARDATA1/ARINVT01.DBF"
+echo "Now downloading: $BASE_URL"
 echo $LINE
-curl {$BASE_URL}/ARDATA1/ARINVT01.DBF > /tmp/arinvt.dbf
+curl {$BASE_URL}> /tmp/arinvt.dbf
 echo $LINE
 echo "Now importing -- this will take a (very) long time"
 echo $LINE
 sleep 2
 dbf2pg -f -vv -t arinvt -c  -d ezpos /tmp/arinvt.dbf
+
+psql ezpos -a -c "UPDATE pg_class set reltriggers=0 where relname = 'item_codes'"
 
 psql ezpos -a -c "delete from items"
 
@@ -40,6 +42,8 @@ psql ezpos -a -c "insert into item_codes select code,(select id from items where
 psql ezpos -a -c "update items set onhand = 0"
 
 psql ezpos -a -c "delete from sales"
+
+psql ezpos -a -c "UPDATE pg_class set reltriggers=count(*) from pg_trigger where relname='item_codes'"
 
 rm /tmp/arinvt.dbf
 

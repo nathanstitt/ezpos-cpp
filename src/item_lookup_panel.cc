@@ -227,7 +227,7 @@ item_lookup_panel::refresh(){
 	list_ctrl_->DeleteAllItems();
 	tmplsql::handle h;
 	*h << "SELECT code,(select descrip from items where items.id = item_codes.item) from item_codes where code like '"
-	    << tmplsql::quote( item_ctrl_->GetValue().Upper().c_str(),false ) << "%'  order by code limit 30";
+	    << tmplsql::quote( item_ctrl_->GetValue().Upper().c_str() ,false ) << "%'  order by code limit 30";
 	tmplsql::rdms::result_set rs = (*h).select();
 
 	for ( tmplsql::rdms::result_set::rows_iterator row = rs.begin(); row != rs.end(); row++ ){
