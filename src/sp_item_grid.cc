@@ -162,6 +162,7 @@ sp_item_grid::sp_item_grid( sale_frame *parent,int id ) :
 	grid_->CreateGrid( 0,6  );
 	grid_->SetLabelSize(wxVERTICAL, 0);
  	grid_->SetLabelSize(wxHORIZONTAL, 20);
+	grid_->SetColLabelSize(20);
 	grid_->SetColLabelValue(0, "Item");
  	grid_->SetColLabelValue(1, "Description");
  	grid_->SetColLabelValue(2, "U/M");
@@ -169,6 +170,7 @@ sp_item_grid::sp_item_grid( sale_frame *parent,int id ) :
  	grid_->SetColLabelValue(4, "Qty");
  	grid_->SetColLabelValue(5, "Item Total");
 	grid_->DisableDragGridSize();
+
 	wxLayoutConstraints *c = new wxLayoutConstraints;
 	c->left.SameAs( this, wxLeft );
 	c->right.SameAs( this, wxRight );

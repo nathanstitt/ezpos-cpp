@@ -34,6 +34,8 @@ public:
 			parent_->refresh();		
 		} else if ( WXK_DOWN == event.KeyCode() ) {
 			parent_->select_list();
+		} else if ( WXK_ESCAPE == event.KeyCode() ) {
+			parent_->close();
 		} else {
 			event.Skip();
 		}
@@ -79,6 +81,8 @@ public:
 	
 		if ( WXK_TAB == event.KeyCode() ) {
 			parent_->select_text_entry();
+		} else if ( WXK_ESCAPE == event.KeyCode() ) {
+			parent_->close();
 		} else if (WXK_RETURN ==  event.KeyCode()) {
 			parent_->select();
 		}
@@ -161,19 +165,23 @@ item_lookup_panel::select_list(){
 }
 
 void
+item_lookup_panel::close(){
+	parent_->EndModal( wxID_CANCEL );
+}
+
+
+void
 item_lookup_panel::select(){
 	wxString code = item_ctrl_->GetValue().Upper();
 	if ( code.GetChar(0) == '~' ) {
 		code = code.Mid(1);
 	}
-	std::cout << "CODE : " << code << std::endl;
 	tmplsql::handle h;
 	*h << "SELECT id from items where id in ( select item from item_codes where code = " << tmplsql::rdms::quote( code.c_str(),true ) << ")";
 	tmplsql::rdms::result_set rs = (*h).select();
 	tmplsql::rdms::result_set::rows_iterator row = rs.begin();
 	if ( row != rs.end() ){
 		item_id_ = atoi( row[0] );
-		std::cout << "ID: " << item_id_ << std::endl;
 	} else {
 		item_lookup_dialog *dialog = new item_lookup_dialog( this,"Item not found!\nIf barcode enter corresponding ");
 		dialog->Centre();

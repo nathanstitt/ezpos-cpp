@@ -57,7 +57,7 @@ sale_frame::sale_frame( control_frame *parent ) :
 	this->SetIcon(wxIcon(cash_register_icon_xpm));
 	// create a menu bar
         wxMenu *menu_file = new wxMenu;
-        menu_file->Append( File_Quit, "A&bort\tAlt-A", "Abort Sale");
+        menu_file->Append( File_Quit, "E&xit\tAlt-X", "Quit Sales");
 
 	wxMenu *menu_ops = new wxMenu;
 	menu_ops->Append( NEW_SALE, "&New Sale\tF8",  "Ring New Sale");

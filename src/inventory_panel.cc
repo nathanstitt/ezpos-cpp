@@ -163,9 +163,10 @@ inventory_panel::inventory_panel( inventory_frame *parent ) :
 	c->right.SameAs( this, wxRight );
 	c->top.SameAs( this, wxTop );
 	c->bottom.SameAs( this, wxBottom );
+
 	grid_->SetConstraints(c);
 	grid_->resize();
-	
+
 	this->SetAutoLayout( TRUE );
 	this->fillself();
 }

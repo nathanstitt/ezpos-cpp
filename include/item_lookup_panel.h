@@ -30,6 +30,7 @@ public:
 	void select_text_entry();
 	void list_selected( long index );
 	int get_item_id();
+	void close();
 private:
 	enum {
 		Item_Ctrl,
