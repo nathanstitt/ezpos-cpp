@@ -25,6 +25,6 @@ CXXFLAGS = -Wall -g $(WX_CXXFLAGS)
 LDADD = \
 $(WX_LIBS) \
 $(TMPLSQL_LIBS) \
-/usr/lib/libbarcode.a \
-/usr/lib/libcups.a
+-lbarcode \
+-lcups
 

@@ -1,1 +1,1 @@
-SUBDIRS = src install
+SUBDIRS = src 

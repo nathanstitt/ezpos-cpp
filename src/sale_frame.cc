@@ -262,6 +262,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 
 	std::ofstream fout( "/dev/ttyS0", std::ios::app );
 //	std::ofstream fout( "print.txt" );
+	
 	double total = 0;
 	if ( fout ) {
 		fout << "             Alliance Medical" << std::endl;
