@@ -47,7 +47,7 @@ echo $LINE
 echo Finished import
 echo $LINE
 
-if  [ x$1 != x ]; then
+if  [ x$SONO != x ]; then
 
     curl {$BASE_URL}/SODATA1/SOTRAN01.DBF > /tmp/sotran.dbf
     echo $LINE
@@ -62,7 +62,7 @@ if  [ x$1 != x ]; then
 
     psql ezpos -a -c "delete from soitems"
 
-    psql ezpos -a -c "insert into soitems select item,qtyord from sotran where from sono = '$1'"
+    psql ezpos -a -c "insert into soitems select item,qtyord from sotran where from sono = '$SONO'"
 
     echo $LINE
     echo "Now updateing on hand quantity -- this will also take a (very) long time"
