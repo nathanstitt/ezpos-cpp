@@ -163,14 +163,15 @@ sale_frame::save_items( const wxString& payment_method ){
 		sql->exec();
 	}
 
-
+	bool ret_val = true;
 	if ( ! sql->commit_trans() ){
+		ret_val = false;
 		wxString err_msg = "Error Saving Item!\nPlease write out sale by hand,\nand notify the administrator.\nError returned was:\n";
 		err_msg += sql->error_msg().c_str();
 		wxMessageBox(err_msg, "Error Saving Item", wxOK | wxCENTRE );
 		sql->abort_trans();
 	}
-	return good_stmt;
+	return ret_val;
 }
 
 int
