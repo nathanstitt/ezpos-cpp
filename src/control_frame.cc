@@ -9,7 +9,7 @@
 #include "control_frame.h"
 #include "config.h"
 #include "globals.h"
-
+#include "cash_register_icon.xpm"
 // the event tables connect the wxWindows events with the functions (event
 // handlers) which process them. It can be also done at run-time, but for the
 // simple menu events like this the static method is much simpler.
@@ -25,6 +25,8 @@ END_EVENT_TABLE()
 control_frame::control_frame()
 	: wxFrame((wxFrame *)NULL, -1, PACKAGE, wxDefaultPosition, wxSize(180, 400) )
 {
+ 	this->SetIcon(wxIcon(cash_register_icon_xpm));
+
         // create a menu bar
         wxMenu *menu_file = new wxMenu;
 	menu_file->Append( File_Ring_Sale,"R&ing Sale\tF12","Ring up a sale");

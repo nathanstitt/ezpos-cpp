@@ -25,6 +25,8 @@
 #include "sp_item_grid.h"
 #include "item_lookup_dialog.h"
 #include "payment_dialog.h"
+#include "cash_register_icon.xpm"
+
 #include <fstream>
 #include <stdlib.h>
 #include <ctype.h>
@@ -52,7 +54,7 @@ sale_frame::sale_frame( control_frame *parent ) :
 	wxFrame( parent , -1, PACKAGE, wxDefaultPosition, wxSize(800, 600) ),
 	parent_(parent)
 {
-
+	this->SetIcon(wxIcon(cash_register_icon_xpm));
 	// create a menu bar
         wxMenu *menu_file = new wxMenu;
         menu_file->Append( File_Quit, "A&bort\tAlt-A", "Abort Sale");

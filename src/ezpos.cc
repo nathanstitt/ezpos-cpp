@@ -70,7 +70,6 @@ IMPLEMENT_APP(ezpos)
         // `Main program' equivalent: the program execution "starts" here
         bool ezpos::OnInit()
 {
-
 	utils::log_control::initialize_logging( std::cout,LOG_DEBUG );
 	tmplsql::rdms::connection_string cs;
 	cs.dbname = "ezpos";

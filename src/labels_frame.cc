@@ -9,14 +9,14 @@
 
 #include "labels_frame.h"
 #include "labels_panel.h"
-
+#include "cash_register_icon.xpm"
 #include "control_frame.h"
 
 labels_frame::labels_frame( control_frame *parent ) :
 	wxFrame( parent, -1, "Inventory Management", wxDefaultPosition, wxSize(450, 200) ),
 	parent_ ( parent )
 {
-
+	this->SetIcon(wxIcon(cash_register_icon_xpm));
 	// create a menu bar
         wxMenu *menu_file = new wxMenu;
         menu_file->Append( Inv_File_Quit, "E&xit\tAlt-X", "Exit Screen");
