@@ -148,14 +148,14 @@ labels_panel::print(){
 		    << "q609\n"
 		    << "X7,7,5,600,385\n"
 		    << "A20,20,0,3,1,1,N,\"      AllMed 816-350-2113 allmed.net\"\n"
-		    << "A20,65,0,5,1,2,N,\"" << price.Prepend("$ ").Pad( ( 12 - price.Len()  ) , ' ', false ) << "\"\n";
+		    << "A20,65,0,5,1,2,N,\"" << price.Prepend("$ ").Pad( ( 6 - ( price.Len() / 2 )  ) , ' ', false ) << "\"\n";
 		if ( line2.empty() ){
 			prn << "A20,205,0,3,1,1,N,\"" << descrip << "\"\n";
 		} else {
 			prn << "A20,190,0,3,1,1,N,\"" << line1 <<  "\"\n";
 			prn << "A20,220,0,3,1,1,N,\"" << line2 <<  "\"\n";
 		}
-		prn << "B50,250,0,3,2,6,100,B,\"" << item_->GetValue() << "\"\n"
+		prn << "B150,250,0,3,2,6,100,B,\"" << item_->GetValue() << "\"\n"
 		    << "P1\n";
 		prn.close();
 	} else {
