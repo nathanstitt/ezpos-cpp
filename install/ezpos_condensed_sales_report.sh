@@ -2,7 +2,7 @@
 
 echo Non MISC Items
 
-psql ezpos -c "SELECT code,count(distinct(sale)) as num_sales,(select substr(descrip,0,30) from sales_items a where a.code = b.code limit 1) as description,sum(qty) as num_sold,sum(price*qty) as ttl_sale from sales_items b where upper(code) not like 'MISC%' group by b.code"
+psql ezpos -c "SELECT code,(select substr(descrip,0,30) from sales_items a where a.code = b.code limit 1) as description,count(distinct(sale)) as num_sales,sum(qty) as num_sold,sum(price*qty) as ttl_sale from sales_items b where upper(code) not like 'MISC%' group by b.code"
 
 echo MISC Items
 
