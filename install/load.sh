@@ -25,7 +25,7 @@ echo $LINE
 echo "Now importing -- this will take a (very) long time"
 echo $LINE
 sleep 2
-dbf2pg -f -v -t arinvt -c  -d ezpos /tmp/arinvt.dbf
+dbf2pg -f -vv -t arinvt -c  -d ezpos /tmp/arinvt.dbf
 
 psql ezpos -a -c "delete from items"
 
@@ -58,7 +58,7 @@ if  [ x$1 != x ]; then
     echo "Now importing -- this will take a (very) long time"
     echo $LINE
     sleep 2
-    dbf2pg -f -v -t sotran -c -d ezpos /tmp/sotran.dbf
+    dbf2pg -f -vv -t sotran -c -d ezpos /tmp/sotran.dbf
 
     psql ezpos -a -c "delete from soitems"
 
