@@ -26,7 +26,7 @@
 #include "item_lookup_dialog.h"
 #include "payment_dialog.h"
 #include "cash_register_icon.xpm"
-
+#include "tmplsql/quote.h"
 #include <fstream>
 #include <stdlib.h>
 #include <ctype.h>
@@ -46,7 +46,7 @@ END_EVENT_TABLE();
 
 static const double tax_rate = 0.0;
 
-
+static const char *RECEIPT_PORT = "/dev/ttyS0";
 
 
 // frame constructor
@@ -153,11 +153,11 @@ sale_frame::save_items( const wxString& payment_method ){
 			
 		*sql << "insert into sales_items ( sale,code,descrip,qty,um,price ) values (" 
 		     << "( select currval('sales_seq') )" 
-		     << "," << tmplsql::rdms::quote( (*item).code.c_str() )
-		     << "," << tmplsql::rdms::quote( (*item).descrip.c_str() )
-		     << "," << tmplsql::rdms::quote( (*item).qty.c_str() )
-		     << "," << tmplsql::rdms::quote( (*item).um.c_str() )
-		     << "," << tmplsql::rdms::quote( (*item).price.c_str() )
+		     << "," << tmplsql::quote( (*item).code.c_str() )
+		     << "," << tmplsql::quote( (*item).descrip.c_str() )
+		     << "," << tmplsql::quote( (*item).qty.c_str() )
+		     << "," << tmplsql::quote( (*item).um.c_str() )
+		     << "," << tmplsql::quote( (*item).price.c_str() )
 		     << " )";
 		std::cout << sql->current_statement() << std::endl;
 		sql->exec();
@@ -182,7 +182,7 @@ sale_frame::payment_id( const wxString& payment ){
 
 	std::string id = sql->single_value();
 	if ( id.empty() ){
-		*sql << "insert into payment_methods ( name ) values ( " << tmplsql::rdms::quote( payment.c_str() ) << ")";
+		*sql << "insert into payment_methods ( name ) values ( " << tmplsql::quote( payment.c_str() ) << ")";
 
 		id = sql->insert("payment_methods_seq");
 		if ( id.empty() ) {
@@ -260,7 +260,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 
 	sp_item_grid::items_t items = item_grid_->get_items();
 
-	std::ofstream fout( "/dev/ttyS0", std::ios::app );
+	std::ofstream fout( RECEIPT_PORT, std::ios::app );
 //	std::ofstream fout( "print.txt" );
 	
 	double total = 0;
@@ -366,6 +366,8 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 		for ( int i = 0; i<7; i++ ) {
 			fout << std::endl;
 		}
+	} else {
+		std::cerr << "Unable to print to " << RECEIPT_PORT << std::endl;
 	}
 	fout.close();
 }

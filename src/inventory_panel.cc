@@ -174,11 +174,11 @@ inventory_panel::inventory_panel( inventory_frame *parent ) :
 void
 inventory_panel::sync_row( int row ){
 	tmplsql::handle h;
-	*h << "update items set descrip=" <<  tmplsql::rdms::quote( grid_->GetCellValue( row,2 ).c_str() )
-	   << ",onhand=" <<  tmplsql::rdms::quote( grid_->GetCellValue( row,0 ).c_str() )
-	   << ",um=" <<  tmplsql::rdms::quote( grid_->GetCellValue( row,3 ).c_str() )
-	   << ",price=" <<  tmplsql::rdms::quote( grid_->GetCellValue( row,4 ).c_str() )
-	   << " where code = " <<  tmplsql::rdms::quote( grid_->GetCellValue( row,1 ).c_str() );
+	*h << "update items set descrip=" <<  tmplsql::quote( grid_->GetCellValue( row,2 ).c_str() )
+	   << ",onhand=" <<  tmplsql::quote( grid_->GetCellValue( row,0 ).c_str() )
+	   << ",um=" <<  tmplsql::quote( grid_->GetCellValue( row,3 ).c_str() )
+	   << ",price=" <<  tmplsql::quote( grid_->GetCellValue( row,4 ).c_str() )
+	   << " where code = " <<  tmplsql::quote( grid_->GetCellValue( row,1 ).c_str() );
 
 	if ( ! h->exec() ){
 		wxString str = "Error Saving Data\n";
@@ -188,7 +188,7 @@ inventory_panel::sync_row( int row ){
 }
 int
 inventory_panel::find(){
-
+	
 	int ret_val = -1;
 	wxTextEntryDialog dialog(this, "Find Item Number", "Enter Item Number to find",	 "", wxOK | wxCANCEL);
 	if (dialog.ShowModal() == wxID_OK) {
@@ -196,7 +196,7 @@ inventory_panel::find(){
 		if ( ret_val == -1 ){
 
 			tmplsql::handle h;
-			*h << "select code,descrip,um,price from items where code = " << tmplsql::rdms::quote( dialog.GetValue().MakeUpper().c_str() );
+			*h << "select code,descrip,um,price from items where code = " << tmplsql::quote( dialog.GetValue().MakeUpper().c_str() );
 			tmplsql::rdms::result_set rs = (*h).select();
 			tmplsql::rdms::result_set::rows_iterator row = rs.begin();
 			if ( row != rs.end() ) {

@@ -11,7 +11,7 @@
 
 
 #include "item_lookup_panel.h"
-
+#include "tmplsql/quote.h"
 #include <wx/layout.h>
 #include <wx/listctrl.h>
 #include <iostream>
@@ -177,7 +177,7 @@ item_lookup_panel::select(){
 		code = code.Mid(1);
 	}
 	tmplsql::handle h;
-	*h << "SELECT id from items where id in ( select item from item_codes where code = " << tmplsql::rdms::quote( code.c_str(),true ) << ")";
+	*h << "SELECT id from items where id in ( select item from item_codes where code = " << tmplsql::quote( code.c_str() ) << ")";
 	tmplsql::rdms::result_set rs = (*h).select();
 	tmplsql::rdms::result_set::rows_iterator row = rs.begin();
 	if ( row != rs.end() ){
@@ -190,12 +190,12 @@ item_lookup_panel::select(){
 		delete dialog;
 		if ( itm.is_set() ) {
 			*h << "insert into item_codes ( code,item ) values ( "
-			   << tmplsql::rdms::quote( code.c_str(),true )
+			   << tmplsql::quote( code.c_str() )
 			   << ","
 			   <<  itm.get_id()
 			   << ")";
 			std::cerr << "insert into item_codes ( code,item ) values ( "
-				  << tmplsql::rdms::quote( code.c_str(),true )
+				  << tmplsql::quote( code.c_str() )
 				  << ","
 				  << itm.get_id()
 				  << ")";
@@ -208,16 +208,16 @@ item_lookup_panel::select(){
 				item_id_ = itm.get_id();
 			}
 			*h << "insert into barcodes ( code, item ) values ( "
-			   << tmplsql::rdms::quote( code.c_str(),true )
+			   << tmplsql::quote( code.c_str() )
 			   << ","
-			   << tmplsql::rdms::quote( itm.code.c_str(),true )
+			   << tmplsql::quote( itm.code.c_str() )
 			   << ")"; 
 			h->exec();
 		}
 
 		std::cerr << "SQL Query failed!:\n"
 			  << "SELECT id from items where id in ( select item from item_codes where code = " 
-			  << tmplsql::rdms::quote( code.c_str(),true ) << ")\n";
+			  << tmplsql::quote( code.c_str() ) << ")\n";
 	}
 	parent_->Close();
 }
@@ -227,8 +227,7 @@ item_lookup_panel::refresh(){
 	list_ctrl_->DeleteAllItems();
 	tmplsql::handle h;
 	*h << "SELECT code,(select descrip from items where items.id = item_codes.item) from item_codes where code like '"
-	    << tmplsql::rdms::quote( item_ctrl_->GetValue().Upper().c_str(),false ) << "%'  order by code limit 30";
-
+	    << tmplsql::quote( item_ctrl_->GetValue().Upper().c_str(),false ) << "%'  order by code limit 30";
 	tmplsql::rdms::result_set rs = (*h).select();
 
 	for ( tmplsql::rdms::result_set::rows_iterator row = rs.begin(); row != rs.end(); row++ ){
