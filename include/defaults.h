@@ -7,7 +7,7 @@
 
 
 namespace def {
-	static const double tax_rate = 0; //.0725;
+	static const double tax_rate = 0.0725;
 
 	static const char* printer_port = "/dev/lp0";
 
