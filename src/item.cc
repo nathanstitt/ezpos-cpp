@@ -19,7 +19,10 @@
 
 #include "item.h"
 #include "tmplsql/rdms.h"
-
+#include <iomanip>
+#include <sstream>
+#include <iostream>
+#include "wx/wx.h"
 item::item( int id ) :
 	id_ ( id ),
 	is_set_(false)
@@ -54,10 +57,19 @@ item::set_id( int id ){
 		descrip = row[1];
 		onhand = row[2];
 		um=row[3];
-		price=row[4];
+		char *temp;
+	
+		std::stringstream ss;
+		ss.setf( std::ios::fixed, std::ios::floatfield);
+		ss << std::setprecision(2) << strtod(row[4],&temp);
+
+		price = ss.str().c_str();
+
 		is_set_ = ret_val = true;
 	} else {
-		std::cerr << "Unable to find item id # " << id << " with qty greater than 0" << std::endl;
+		wxString msg;
+		msg << "Unable to find item id # " << id << " with qty greater than 0\n";
+		wxMessageBox(msg, "Bad Database ID!", wxICON_ERROR | wxOK);
 	}
 	return ret_val;
 }

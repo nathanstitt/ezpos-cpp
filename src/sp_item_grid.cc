@@ -13,11 +13,11 @@
 #include <wx/valtext.h>
 
 struct int_cell_editor : public wxGridCellNumberEditor  {
-	int_cell_editor( sp_item_grid *parent ) :
-		parent_(parent)
-	{
-		std::cout << this << " brought to life\n";
-	}
+       int_cell_editor( sp_item_grid *parent ) :
+                parent_(parent)
+        {
+
+        }
 
 	virtual void BeginEdit(int row, int col, wxGrid* grid){
 		Text()->SetValue(wxEmptyString);
@@ -29,9 +29,6 @@ struct int_cell_editor : public wxGridCellNumberEditor  {
 		bool ret_val = wxGridCellNumberEditor::EndEdit( row,col,grid );
  		parent_->update_total();
 		return ret_val;
-	}
-	virtual ~int_cell_editor(){
-		std::cout << this << " going bye-bye\n";
 	}
 	sp_item_grid *parent_;
 	
@@ -91,7 +88,7 @@ struct pv_item_grid : public wxGrid {
 
 	void on_size( wxSizeEvent& event ) {
 		int width = parent_->GetClientSize().GetWidth();
-		std::cout << "Width: " << width << " " << this->GetClientSize().GetWidth() << "\n";
+
 
 		this->SetColSize( 0, (int)(width * .2 ) );
 		this->SetColSize( 1, (int)(width * .35 ) );
@@ -244,7 +241,6 @@ sp_item_grid::add_item(){
 void
 sp_item_grid::add_item( const item& itm ){
 	assert (  itm.is_set() );
-	std::cout << "Adding item: " << itm.code << " price is: " << itm.price << "\n";
 
 
 	grid_->AppendRows();

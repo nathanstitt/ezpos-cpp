@@ -127,7 +127,7 @@ sale_frame::finalize_sale(){
 		item_grid_->clear();
 	}
 	payment->Destroy();
-	std::cout << "FINALIZE SALE\n";
+
 }
 
 bool
@@ -137,7 +137,7 @@ sale_frame::save_items( const wxString& payment_method ){
 	int payment = this->payment_id( payment_method );
 	sql->begin_trans();
  	*sql << "insert into sales ( payment_method ) values ( " << payment << " )";
-	std::cout << sql->current_statement() << std::endl;
+
 	bool good_stmt = sql->exec();
 	
 	for ( sp_item_grid::items_t::iterator item = items.begin(); 
@@ -152,7 +152,7 @@ sale_frame::save_items( const wxString& payment_method ){
 		     << "," << tmplsql::rdms::quote( (*item).um.c_str() )
 		     << "," << tmplsql::rdms::quote( (*item).price.c_str() )
 		     << " )";
-		std::cout << sql->current_statement() << std::endl;
+
 		good_stmt = sql->exec();
 	}
 
@@ -169,12 +169,12 @@ int
 sale_frame::payment_id( const wxString& payment ){
 	tmplsql::handle sql;
 	*sql << "select id from payment_methods where name = '" << payment << "'";
-	std::cout << sql->current_statement() << std::endl;
+
 
 	std::string id = sql->single_value();
 	if ( id.empty() ){
 		*sql << "insert into payment_methods ( name ) values ( " << tmplsql::rdms::quote( payment.c_str() ) << ")";
-		std::cout << sql->current_statement() << std::endl;
+
 		id = sql->insert("payment_methods_seq");
 		if ( id.empty() ) {
 			std::cerr << sql->error_msg() << std::endl;
@@ -230,11 +230,11 @@ sale_frame::add_item(){
 	item itm = dialog->get_item();
 	delete dialog;
 	if ( itm.is_set() ) {
-		std::cout << "OK\n";
+
 		item_grid_->add_item( itm );
 		item_grid_->SetFocus();
 	} else {
-		std::cout << "Not OK\n";
+
 	}
 }
 
@@ -248,7 +248,7 @@ sale_frame::update_total(double value){
 
 void
 sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
-	std::cout << "0Rec: " << amount_rec << "\n";
+
 	sp_item_grid::items_t items = item_grid_->get_items();
 
 	std::ofstream fout( "/dev/ttyS0", std::ios::app );
@@ -363,7 +363,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 
 void
 sale_frame::on_key(wxKeyEvent& event){
-	std::cout << "Key code: " <<  event.GetKeyCode() << std::endl;
+
 	if ( event.GetKeyCode() == '~' ) {
 		this->add_item();
 	}
