@@ -213,7 +213,7 @@ item_lookup_panel::select(){
 // 			   << tmplsql::quote( itm.code.c_str() )
 // 			   << ")"; 
 // 			h->exec();
-		}
+//		}
 
 		std::cerr << "SQL Query failed!:\n"
 			  << "SELECT id from items where id in ( select item from item_codes where code = " 

@@ -277,7 +277,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 	sp_item_grid::items_t items = item_grid_->get_items();
 	std::cout << "Printing" << std::endl;
 	std::ofstream fout( def::printer_port );
-	std::ofstream fout( "/tmp/ezpos-print.txt" );
+//	std::ofstream fout( "/tmp/ezpos-print.txt" );
 
 	double total = 0;
 	if ( fout ) {
