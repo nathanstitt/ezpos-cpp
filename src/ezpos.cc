@@ -32,11 +32,11 @@
 #include "utils/log.h"
 #include "control_frame.h"
 #include <fcntl.h>
-#include <termios.h>
+
 #include <stdio.h>
 
 
-static struct termios oldtio,newtio;
+
 
 
 // ----------------------------------------------------------------------------
@@ -80,18 +80,6 @@ IMPLEMENT_APP(ezpos)
         // `Main program' equivalent: the program execution "starts" here
         bool ezpos::OnInit()
 {
-
-//	int fd = open( def::printer_port, O_RDWR | O_NOCTTY );
-//	if (fd <0) { perror( def::printer_port ); exit(-1); }
-//	tcgetattr(fd,&oldtio); /* save current serial port settings */
-//	std::cout << "Current Settings: " << oldtio.c_cflag << std::endl;
-//	newtio.c_cflag = B9600 | CS8;
-//	std::cout << "New Settings: " << newtio.c_cflag << std::endl;
-//	newtio.c_oflag = ONLCR;
-//	tcflush(fd, TCIFLUSH);
-//	tcsetattr(fd,TCSANOW,&newtio);
-
-	utils::log_control::initialize_logging( std::cout,LOG_DEBUG );
 	tmplsql::rdms::connection_string cs;
 	cs.dbname = "ezpos";
 	cs.host = "";
@@ -116,12 +104,7 @@ IMPLEMENT_APP(ezpos)
 int ezpos::OnExit()
 {
 
-	int fd = open( def::printer_port, O_RDWR | O_NOCTTY );
-	if (fd <0) { perror( def::printer_port ); }
 
-	
-	tcflush(fd, TCIFLUSH);
-	tcsetattr(fd,TCSANOW,&oldtio);
 
 	return 0;
 }
