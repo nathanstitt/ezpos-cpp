@@ -81,11 +81,11 @@ struct inv_item_grid : public wxGrid {
 
 	void resize(){
 		int width = parent_->GetClientSize().GetWidth();
-		this->SetColSize( 0, (int)(width * .1 ) );
-		this->SetColSize( 1, (int)(width * .15 ) );
-		this->SetColSize( 2, (int)(width * .5 ) );
+		this->SetColSize( 0, (int)(width * .8 ) );
+		this->SetColSize( 1, (int)(width * .12 ) );
+		this->SetColSize( 2, (int)(width * .58 ) );
 		this->SetColSize( 3, (int)(width * .08 ) );
-		this->SetColSize( 4, (int)(width * .15 ) );
+		this->SetColSize( 4, (int)(width * .12 ) );
 	}
 
 	void on_key( wxKeyEvent& event ) {

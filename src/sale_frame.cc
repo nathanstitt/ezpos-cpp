@@ -136,26 +136,33 @@ bool
 sale_frame::save_items( const wxString& payment_method ){
 	sp_item_grid::items_t items = item_grid_->get_items();
 	tmplsql::handle sql;
+
 	int payment = this->payment_id( payment_method );
+
 	sql->begin_trans();
+
  	*sql << "insert into sales ( payment_method ) values ( " << payment << " )";
 
-	bool good_stmt = sql->exec();
-	
-	for ( sp_item_grid::items_t::iterator item = items.begin(); 
-	      ( ( good_stmt ) && ( items.end() != item ) );
-	      item++ ){
-		
-		*sql << "insert into sales_items ( sale,code,descrip,qty,um,price ) values (" 
-		     << "( select currval('sales_seq') )" 
-		     << "," << tmplsql::rdms::quote( (*item).code.c_str() )
-		     << "," << tmplsql::rdms::quote( (*item).descrip.c_str() )
-		     << "," << tmplsql::rdms::quote( (*item).qty.c_str() )
-		     << "," << tmplsql::rdms::quote( (*item).um.c_str() )
-		     << "," << tmplsql::rdms::quote( (*item).price.c_str() )
-		     << " )";
+	std::cout << sql->current_statement() << std::endl;
 
-		good_stmt = sql->exec();
+	bool good_stmt = sql->exec();
+
+	if ( good_stmt ) {
+		for ( sp_item_grid::items_t::iterator item = items.begin(); 
+		      ( ( good_stmt ) && ( items.end() != item ) );
+		      item++ ){
+			
+			*sql << "insert into sales_items ( sale,code,descrip,qty,um,price ) values (" 
+			     << "( select currval('sales_seq') )" 
+			     << "," << tmplsql::rdms::quote( (*item).code.c_str() )
+			     << "," << tmplsql::rdms::quote( (*item).descrip.c_str() )
+			     << "," << tmplsql::rdms::quote( (*item).qty.c_str() )
+			     << "," << tmplsql::rdms::quote( (*item).um.c_str() )
+			     << "," << tmplsql::rdms::quote( (*item).price.c_str() )
+			     << " )";
+			std::cout << sql->current_statement() << std::endl;
+			good_stmt = sql->exec();
+		}
 	}
 
 	if ( ( ! good_stmt ) || ( ! sql->commit_trans() ) ){
