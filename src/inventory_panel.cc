@@ -188,12 +188,13 @@ inventory_panel::sync_row( int row ){
 }
 int
 inventory_panel::find(){
-	wxMutexLocker lock(mutex_);
+
 	int ret_val = -1;
 	wxTextEntryDialog dialog(this, "Find Item Number", "Enter Item Number to find",	 "", wxOK | wxCANCEL);
 	if (dialog.ShowModal() == wxID_OK) {
 		ret_val =  this->find( dialog.GetValue().MakeUpper() );
 		if ( ret_val == -1 ){
+
 			tmplsql::handle h;
 			*h << "select code,descrip,um,price from items where code = " << tmplsql::rdms::quote( dialog.GetValue().MakeUpper().c_str() );
 			tmplsql::rdms::result_set rs = (*h).select();
@@ -201,6 +202,7 @@ inventory_panel::find(){
 			if ( row != rs.end() ) {
 				ret_val = this->add_item( "1",row[0],row[1],row[2],row[3] );
 				grid_->SelectBlock( wxGridCellCoords( ret_val, 0), wxGridCellCoords( ret_val, 4 ) );
+
 			} else {
 				wxMessageBox("Sorry, item not found.", "Not Found.", wxICON_HAND | wxOK , this );
 			}
@@ -237,7 +239,6 @@ inventory_panel::add_item( const wxString& qty, const wxString& code, const wxSt
 
 int
 inventory_panel::find( const wxString& item ){
-	wxMutexLocker lock(mutex_);
 	wxString str=item;
 	if ( item.Last() != '*' ){
 		str += "*";
