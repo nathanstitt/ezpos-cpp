@@ -57,20 +57,6 @@ else
 fi
 AC_SUBST(OPTIMIZATION)
 
-AM_OPTIONS_WXCONFIG
-
-AM_PATH_WXCONFIG(2.2.7, wxWin=1)
-if test "$wxWin" != 1; then
-        AC_MSG_ERROR([
-     	   wxWindows must be installed on your system
-     	   but wx-config script couldn't be found.
-     
-     	   Please check that wx-config is in path, the directory
-     	   where wxWindows libraries are installed (returned by
-     	   'wx-config --libs' command) is in LD_LIBRARY_PATH or
-     	   equivalent variable and wxWindows version is 2.3.2 or above.
-    ])
-fi
 
 
 AM_PATH_TMPLSQLCONFIG(0.2.0, tmplsql=1)
