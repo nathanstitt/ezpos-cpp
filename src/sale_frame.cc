@@ -145,27 +145,25 @@ sale_frame::save_items( const wxString& payment_method ){
 
 	std::cout << sql->current_statement() << std::endl;
 
-	bool good_stmt = sql->exec();
+	sql->exec();
 
-	if ( good_stmt ) {
-		for ( sp_item_grid::items_t::iterator item = items.begin(); 
-		      ( ( good_stmt ) && ( items.end() != item ) );
-		      item++ ){
+
+	for ( sp_item_grid::items_t::iterator item = items.begin(); items.end() != item;  item++ ){
 			
-			*sql << "insert into sales_items ( sale,code,descrip,qty,um,price ) values (" 
-			     << "( select currval('sales_seq') )" 
-			     << "," << tmplsql::rdms::quote( (*item).code.c_str() )
-			     << "," << tmplsql::rdms::quote( (*item).descrip.c_str() )
-			     << "," << tmplsql::rdms::quote( (*item).qty.c_str() )
-			     << "," << tmplsql::rdms::quote( (*item).um.c_str() )
-			     << "," << tmplsql::rdms::quote( (*item).price.c_str() )
-			     << " )";
-			std::cout << sql->current_statement() << std::endl;
-			good_stmt = sql->exec();
-		}
+		*sql << "insert into sales_items ( sale,code,descrip,qty,um,price ) values (" 
+		     << "( select currval('sales_seq') )" 
+		     << "," << tmplsql::rdms::quote( (*item).code.c_str() )
+		     << "," << tmplsql::rdms::quote( (*item).descrip.c_str() )
+		     << "," << tmplsql::rdms::quote( (*item).qty.c_str() )
+		     << "," << tmplsql::rdms::quote( (*item).um.c_str() )
+		     << "," << tmplsql::rdms::quote( (*item).price.c_str() )
+		     << " )";
+		std::cout << sql->current_statement() << std::endl;
+		sql->exec();
 	}
 
-	if ( ( ! good_stmt ) || ( ! sql->commit_trans() ) ){
+
+	if ( ! sql->commit_trans() ){
 		wxString err_msg = "Error Saving Item!\nPlease write out sale by hand,\nand notify the administrator.\nError returned was:\n";
 		err_msg += sql->error_msg().c_str();
 		wxMessageBox(err_msg, "Error Saving Item", wxOK | wxCENTRE );
