@@ -1,0 +1,1 @@
+bin_SCRIPTS = ezpos_sum.sh
