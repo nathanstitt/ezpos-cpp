@@ -12,6 +12,7 @@
 #include "wx/frame.h"
 #include "control_frame.h"
 #include <vector>
+#include <string>
 class sp_ctrl_panel;
 class sp_total_panel;
 class sp_item_grid;
@@ -36,8 +37,8 @@ public:
 	void finalize_sale();
 	~sale_frame();
 private:
-	void print_recipt( const wxString& payment_method , double amount_rec);
-	bool save_items( const wxString& payment_method );
+	void print_recipt( const std::string& sale_id, const wxString& payment_method , double amount_rec);
+	std::string save_items( const wxString& payment_method );
 	int payment_id( const wxString& payment );
 	void on_key(wxKeyEvent& event);
 	control_frame *parent_;
