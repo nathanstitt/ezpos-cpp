@@ -20,23 +20,21 @@
 #ifndef _MAINFRAME_H_
 #define _MAINFRAME_H_
 
-#include "calendar_panel.h"
-
-
-
+#include "wx/wx.h"
+#include "wx/frame.h"
 
 // Define a new frame type: this is going to be our main frame
 class mainframe : public wxFrame {
 public:
 	// ctor(s)
-	mainframe(const wxString& title, const wxPoint& pos, const wxSize& size);
+	mainframe(const wxString& title);
 
 	// event handlers (these functions should _not_ be virtual)
 	void OnQuit(wxCommandEvent& event);
 	void OnAbout(wxCommandEvent& event);
 
 private:
-	calendar_panel *m_panel;
+	
 
 	// any class wishing to process wxWindows events must use this macro
 	DECLARE_EVENT_TABLE();

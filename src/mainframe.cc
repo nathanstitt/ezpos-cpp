@@ -35,8 +35,8 @@ END_EVENT_TABLE()
 // ----------------------------------------------------------------------------
 
 // frame constructor
-mainframe::mainframe(const wxString& title, const wxPoint& pos, const wxSize& size)
-	: wxFrame((wxFrame *)NULL, -1, title, pos, size)
+mainframe::mainframe(const wxString& title)
+	: wxFrame((wxFrame *)NULL, -1, title, wxDefaultPosition, wxDefaultSize )
 {
 	// create a menu bar
 	wxMenu *menuFile = new wxMenu;
@@ -53,8 +53,6 @@ mainframe::mainframe(const wxString& title, const wxPoint& pos, const wxSize& si
 	// ... and attach this menu bar to the frame
 	SetMenuBar(menuBar);
 
-	m_panel = new calendar_panel(this);
-
 }
 
 void mainframe::OnQuit(wxCommandEvent& WXUNUSED(event))
@@ -65,7 +63,7 @@ void mainframe::OnQuit(wxCommandEvent& WXUNUSED(event))
 
 void mainframe::OnAbout(wxCommandEvent& WXUNUSED(event))
 {
-	wxMessageBox(_T("Reminder Program\n© 2002 Nathan Stitt"),
-		     _T("About Remdiner Program"), wxOK | wxICON_INFORMATION, this);
+	wxMessageBox(_T("EZPOS Program\n© 2002 Alliance Medical.\nCreated by Nathan Stitt"),
+		     _T("About Program"), wxOK | wxICON_INFORMATION, this);
 }
 

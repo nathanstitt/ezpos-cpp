@@ -24,7 +24,7 @@
 #include "wx/menu.h"
 #include "wx/layout.h"
 #include "wx/msgdlg.h"
-
+#include "mainframe.h"
 #include "config.h"
 
 // ----------------------------------------------------------------------------
@@ -55,26 +55,24 @@ public:
 // not wxApp)
 IMPLEMENT_APP(ezpos)
 
-	// ============================================================================
-	// implementation
-	// ============================================================================
+        // ============================================================================
+        // implementation
+        // ============================================================================
 
-	// ----------------------------------------------------------------------------
-	// the application class
-	// ----------------------------------------------------------------------------
+        // ----------------------------------------------------------------------------
+        // the application class
+        // ----------------------------------------------------------------------------
 
-	// `Main program' equivalent: the program execution "starts" here
-	bool MyApp::OnInit()
+        // `Main program' equivalent: the program execution "starts" here
+        bool ezpos::OnInit()
 {
-	// Create the main application window
-	mainframe *frame = new mainfram(PACKAGE
-				     wxPoint(50, 50), wxSize(200, 600));
+        // Create the main application window
+        mainframe *frame = new mainframe(PACKAGE);
 
-	frame->Show(TRUE);
+        frame->Show(TRUE);
 
-	// success: wxApp::OnRun() will be called which will enter the main message
-	// loop and the application will run. If we returned FALSE here, the
-	// application would exit immediately.
-	return TRUE;
+        // success: wxApp::OnRun() will be called which will enter the main message
+        // loop and the application will run. If we returned FALSE here, the
+        // application would exit immediately.
+        return TRUE;
 }
-
