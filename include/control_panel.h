@@ -24,7 +24,7 @@ private:
 
 	void on_ring_sale(wxCommandEvent& event);
 	void on_item_lookup(wxCommandEvent& event);
-	void on_load_items(wxCommandEvent& event);
+	void on_labels(wxCommandEvent& event);
 	// IDs for the controls and the menu commands
 	enum {
 		Button_Ring_Sale,
@@ -35,7 +35,7 @@ private:
 	control_frame *parent_;
 	wxBitmapButton *ring_sale_;
 	wxBitmapButton *box_;
-	wxBitmapButton *load_;
+	wxBitmapButton *labels_;
 	// any class wishing to process wxWindows events must use this macro
 	DECLARE_EVENT_TABLE();
 };

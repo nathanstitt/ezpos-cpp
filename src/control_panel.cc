@@ -106,7 +106,6 @@ control_panel::on_item_lookup(wxCommandEvent& WXUNUSED(event)) {
  	} else {
  		std::cout << "Not OK\n";
  	}
-	
 }
 
 
