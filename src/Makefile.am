@@ -14,7 +14,9 @@ sp_item_grid.cc \
 payment_dialog.cc \
 labels_frame.cc \
 labels_panel.cc \
-doubledlg.cc
+doubledlg.cc \
+inventory_frame.cc \
+inventory_panel.cc
 
 INCLUDES = -I../  -I@top_srcdir@/include 
 

@@ -23,12 +23,12 @@ public:
 private:
 
 	void on_ring_sale(wxCommandEvent& event);
-	void on_item_lookup(wxCommandEvent& event);
+	void on_inventory(wxCommandEvent& event);
 	void on_labels(wxCommandEvent& event);
 	// IDs for the controls and the menu commands
 	enum {
 		Button_Ring_Sale,
-		Button_Item_Lookup,
+		Button_Inventory,
 		Button_Load,		
 	};
 

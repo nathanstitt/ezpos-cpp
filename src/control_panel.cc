@@ -16,6 +16,7 @@
 
 #include "sale_frame.h"
 #include "labels_frame.h"
+#include "inventory_frame.h"
 #include "payment_dialog.h"
 #include <stdio.h>
 #include <fcntl.h>
@@ -33,7 +34,7 @@
 // simple menu events like this the static method is much simpler.
 BEGIN_EVENT_TABLE(control_panel, wxPanel)
 	EVT_BUTTON(Button_Ring_Sale, control_panel::on_ring_sale)
-	EVT_BUTTON(Button_Item_Lookup, control_panel::on_item_lookup)
+	EVT_BUTTON(Button_Inventory, control_panel::on_inventory)
 
 	EVT_BUTTON(Button_Load, control_panel::on_labels)
 END_EVENT_TABLE()
@@ -59,8 +60,8 @@ control_panel::control_panel( control_frame *parent ) :
 	c->right.SameAs(this,wxRight);
 	c->left.SameAs(this,wxLeft );
 	c->bottom.PercentOf(this,wxHeight,66);
-	box_ = new wxBitmapButton(this, Button_Item_Lookup, wxBitmap(box_xpm) );
-	box_->SetToolTip("Item Lookup");
+	box_ = new wxBitmapButton(this, Button_Inventory, wxBitmap(box_xpm) );
+	box_->SetToolTip("Take Inventory");
 	box_->SetConstraints(c);
 
 	c = new wxLayoutConstraints;
@@ -96,15 +97,10 @@ control_panel::on_labels(wxCommandEvent& WXUNUSED(event)) {
 
 
 void
-control_panel::on_item_lookup(wxCommandEvent& WXUNUSED(event)) {
-	item_lookup_dialog *dialog = new item_lookup_dialog( this );
-	dialog->ShowModal();
- 	item itm = dialog->get_item();
- 	if ( itm.is_set() ) {
- 		std::cout << "OK\n";
- 	} else {
- 		std::cout << "Not OK\n";
- 	}
+control_panel::on_inventory(wxCommandEvent& WXUNUSED(event)) {
+	inventory_frame *frame = new inventory_frame( parent_ );
+	frame->Show(true);
+	parent_->Show(false);
 }
 
 
