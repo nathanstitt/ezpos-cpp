@@ -1,7 +1,6 @@
+bin_PROGRAMS = ezpos
 
-bin_PROGRAMS = reminder
-
-reminder_SOURCES = reminder.cc calendar_panel.cc mainframe.cc reminder_list.cc
+ezpos_SOURCES = ezpos.cc mainframe.cc
 
 INCLUDES = -I../  -I@top_srcdir@/include
 
