@@ -21,14 +21,6 @@
 // IDs for the controls and the menu commands
 enum {
 	// menu items
-	Calendar_File_About = 100,
-	Calendar_File_Quit,
-	Calendar_Cal_Monday = 200,
-	Calendar_Cal_Holidays,
-	Calendar_Cal_Special,
-	Calendar_Cal_Month,
-	Calendar_Cal_Year,
-	Calendar_Cal_SeqMonth,
-	Calendar_Cal_SurroundWeeks,
-	Calendar_CalCtrl = 1000,
+	Help_About = 100,
+	File_Quit,
 };

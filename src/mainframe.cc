@@ -24,8 +24,8 @@
 // handlers) which process them. It can be also done at run-time, but for the
 // simple menu events like this the static method is much simpler.
 BEGIN_EVENT_TABLE(mainframe, wxFrame)
-        EVT_MENU(Calendar_File_Quit,  mainframe::OnQuit)
-        EVT_MENU(Calendar_File_About, mainframe::OnAbout)
+        EVT_MENU( File_Quit,  mainframe::OnQuit)
+        EVT_MENU( Help_About, mainframe::OnAbout)
 END_EVENT_TABLE()
 
 
@@ -36,29 +36,28 @@ END_EVENT_TABLE()
 
 // frame constructor
 mainframe::mainframe(const wxString& title)
-	: wxFrame((wxFrame *)NULL, -1, title, wxDefaultPosition, wxDefaultSize )
+	: wxFrame((wxFrame *)NULL, -1, title, wxDefaultPosition, wxSize(600, 700) )
 {
-	// create a menu bar
-	wxMenu *menuFile = new wxMenu;
+        // create a menu bar
+        wxMenu *menu_file = new wxMenu;
+        menu_file->Append( File_Quit, "E&xit\tAlt-X", "Quit this program");
 
-	menuFile->Append(Calendar_File_About, "&About...\tCtrl-A", "Show Program Credits");
-	menuFile->AppendSeparator();
-	menuFile->Append(Calendar_File_Quit, "E&xit\tAlt-X", "Quit this program");
+	wxMenu *menu_about = new wxMenu;
+        menu_about->Append( Help_About, "&About...\tCtrl-A", "Show Program Credits");
 
+        // now append the freshly created menu to the menu bar...
+        wxMenuBar *menu_bar = new wxMenuBar;
+        menu_bar->Append(menu_file, "&File");
+        menu_bar->Append(menu_about, "&Help");
 
-	// now append the freshly created menu to the menu bar...
-	wxMenuBar *menuBar = new wxMenuBar;
-	menuBar->Append(menuFile, "&File");
-
-	// ... and attach this menu bar to the frame
-	SetMenuBar(menuBar);
-
+        // ... and attach this menu bar to the frame
+        SetMenuBar(menu_bar);
 }
 
 void mainframe::OnQuit(wxCommandEvent& WXUNUSED(event))
 {
 	// TRUE is to force the frame to close
-	Close(TRUE);
+	this->Close(TRUE);
 }
 
 void mainframe::OnAbout(wxCommandEvent& WXUNUSED(event))
