@@ -1,0 +1,3 @@
+#!/bin/sh
+
+psql ezpos -c "SELECT sale as sale_id,(select name from payment_methods where id=(select payment_method from sales where id=sale)) as Payment,(select to_char(sale_date,'Dy HH12:MI:SS') from sales where id=sale ) as date, code,substr(descrip,0,35) as description,qty,price from sales_items"
