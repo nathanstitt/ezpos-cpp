@@ -2,25 +2,31 @@
 
 
 SONO=
-BASE_URL="http://server.office.allmed.net/sbt/ARDATA1/ARINVT01.DBF"
+BASE_URL="http://server.office.allmed.net/sbt"
+COMPANY=1;
+
 while getopts u:s: opt
 do
     case "$opt" in
       s)  SONO="$OPTARG";;
       u)  BASE_URL="$OPTARG";;
+      c)  COMPANY="$OPTARG";;
       \?)		# unknown flag
       	  echo >&2 \
-	  "usage: $0 [-s sono to set qty to ] [-u base url to download from ]"
+	  "usage: $0 
+	  [-s sono to set qty to ]
+	  [-u base url to download from ] 
+	  [-c SBT company # to download from ]"
 	  exit 1;;
     esac
 done
 
 LINE="-------------------------------------------------"
-
+URL=$BASE_URL/ARDATA$COMPANY/ARINVT0$COMPANY.DBF
 echo $LINE
-echo "Now downloading: $BASE_URL"
+echo "Now downloading: $URL"
 echo $LINE
-curl {$BASE_URL}> /tmp/arinvt.dbf
+curl $URL > /tmp/arinvt.dbf
 echo $LINE
 echo "Now importing -- this will take a (very) long time"
 echo $LINE
@@ -53,9 +59,11 @@ echo $LINE
 
 if  [ x$SONO != x ]; then
 
-    curl {$BASE_URL}/SODATA1/SOTRAN01.DBF > /tmp/sotran.dbf
+    URL = $BASE_URL/SODATA$COPMANY/SOTRAN0$COPMANY.DBF
     echo $LINE
-    echo "Now downloading: $BASE_URL/SODATA1/SOTRAN01.DBF"
+    echo "Now downloading: $URL"
+    curl $URL > /tmp/sotran.dbf
+
     echo $LINE
 
     echo $LINE
