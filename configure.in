@@ -94,7 +94,6 @@ AC_SUBST(TMPLSQL_LIBS)
 AC_OUTPUT(
 	Makefile
 	src/Makefile
-	src/sql/Makefile
 )
 
 
