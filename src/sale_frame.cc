@@ -283,9 +283,9 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 	if ( fout ) {
 		fout << "               ALLMED\r";
 		fout << " 12412, 40 Hwy Independance, MO 64055" 
-		     << "\r";
-		fout << "         www.allmed.net" << "\r";
-		fout << "        (816) 350-2113" << "\r" << "\r";
+		     << std::endl;
+		fout << "         www.allmed.net" << std::endl;
+		fout << "        (816) 350-2113" << std::endl << std::endl;
 		
 		time_t now =  time(NULL);
 
@@ -294,9 +294,9 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 		t = localtime(&now);
 		strftime(buf,sizeof(buf), "%d/%m/%Y               %l:%M:%S %p", t);
 
-		fout <<  buf << "\r";
+		fout <<  buf << std::endl;
 
-		fout << "---------------------------------------" << "\r";
+		fout << "---------------------------------------" << std::endl;
 
 		
 		for ( sp_item_grid::items_t::const_iterator item = items.begin(); items.end() != item; item++ ){
@@ -307,7 +307,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 			fout << (*item).code;
 			fout << (*item).descrip.Left(25) 
 
-			     << "\r";
+			     << std::endl;
 	
 			fout.width(16);
 			fout << (*item).um;
@@ -329,12 +329,12 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 // 			double price;
 // 			(*item).price.ToDouble(&price);
 			fout << ( item->price * item->qty ) 
-			     <<  "\r";
+			     <<  std::endl;
 
 			total += ( item->price * item->qty );
 		}
 		fout << "-----------------------------------------";
-		fout << "\r" << "\r";
+		fout << std::endl << std::endl;
 
 		fout << "SUB TOTAL";
 		fout.width(31);
@@ -342,7 +342,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 		fout.setf(std::ios::right,  std::ios::adjustfield );
 		fout.precision(2);
 		fout << ( total ) 
-		     << "\r";
+		     << std::endl;
 
 		fout << "TAX";
 		fout.width(37);
@@ -350,7 +350,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 		fout.setf(std::ios::right,  std::ios::adjustfield );
 		fout.precision(2);
 		fout << ( total * def::tax_rate ) 
-		     << "\r";
+		     << std::endl;
 
 		total = ( total * def::tax_rate ) + total;
 
@@ -360,7 +360,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 		fout.setf(std::ios::right,  std::ios::adjustfield );
 		fout.precision(2);
 		fout << total
-		     << "\r";
+		     << std::endl;
 
 		fout << payment_method;
 		fout.setf(std::ios::fixed, std::ios::floatfield);
@@ -368,7 +368,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 		fout.width( 40 - payment_method.Length() );
 		fout.precision(2);
 		fout << amount_rec 
-		     << "\r";
+		     << std::endl;
 		
 		fout << "CHANGE";
 		fout.width(34);
@@ -381,10 +381,10 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 			fout << ( total-amount_rec );
 		}
 
-		fout << "\r"
-		     << "\r" << "               THANK YOU!";
+		fout << std::endl
+		     << std::endl << "               THANK YOU!";
 		for ( int i = 0; i<9; i++ ) {
-			fout << "\r";
+			fout << std::endl;
 		}
 	} else {
 		std::cerr << "Unable to print to " << def::printer_port << std::endl;
