@@ -89,7 +89,7 @@ AC_DEFUN(AM_PATH_WXCONFIG,
     WX_VERSION=""
     no_wx=""
 
-    min_wx_version=ifelse([$1], ,2.3.2,$1)
+    min_wx_version=ifelse([$1], ,2.2.1,$1)
     AC_MSG_CHECKING(for wxWindows version >= $min_wx_version)
 
     WX_CONFIG_WITH_ARGS="$WX_CONFIG_PATH $wx_config_args"

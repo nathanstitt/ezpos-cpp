@@ -24,8 +24,12 @@
 #include "wx/menu.h"
 #include "wx/layout.h"
 #include "wx/msgdlg.h"
-#include "mainframe.h"
-#include "config.h"
+
+
+
+#include "item.h"
+#include "utils/log.h"
+#include "control_frame.h"
 
 // ----------------------------------------------------------------------------
 // private classes
@@ -66,11 +70,18 @@ IMPLEMENT_APP(ezpos)
         // `Main program' equivalent: the program execution "starts" here
         bool ezpos::OnInit()
 {
+
+	utils::log_control::initialize_logging( std::cout,LOG_DEBUG );
+	tmplsql::rdms::connection_string cs;
+	cs.dbname = "ezpos";
+	tmplsql::rdms::initialize( 2, cs );
+
         // Create the main application window
-        mainframe *frame = new mainframe(PACKAGE);
+        control_frame *frame = new control_frame();
 
         frame->Show(TRUE);
 
+	//	item boo( 2389 );
         // success: wxApp::OnRun() will be called which will enter the main message
         // loop and the application will run. If we returned FALSE here, the
         // application would exit immediately.

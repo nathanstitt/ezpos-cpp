@@ -62,17 +62,31 @@ if test "$wxWin" != 1; then
 fi
 
 
+AM_PATH_TMPLSQLCONFIG(0.2.0, tmplsql=1)
+if test "$tmplsql" != 1; then
+    AC_MSG_ERROR([
+     	   tmplsql must be installed on your system
+     	   but tmplsql-config script couldn't be found.
+     
+     	   Please check that tmplsql-config is in path, the directory
+     	   where tmplsql libraries are installed (returned by
+   	   'tmplsql-config --libs' command) is in LD_LIBRARY_PATH or
+  	   equivalent variable and tmplsql version is 2.3.2 or above.
+    ])
+fi
+
+CPPFLAGS="$CPPFLAGS $TMPLSQL_CPPFLAGS"
+CXXFLAGS="$CXXFLAGS $TMPLSQL_CXXFLAGS_ONLY"
+CFLAGS="$CFLAGS $TMPLSQL_CFLAGS_ONLY"
+LDFLAGS="$LDFLAGS $TMPLSQL_LIBS"
+
 CPPFLAGS="$OPTIMIZATION"
 AC_SUBST(CPPFLAGS)
 
-SQL_CFLAGS=""
-SQL_LIBS="-lpq"
-AC_SUBST(SQL_CFLAGS)
-AC_SUBST(SQL_LIBS)
+AC_SUBST(TMPLSQL_CFLAGS)
+AC_SUBST(TMPLSQL_LIBS)
 
 
-LDADD="$SQL_LIBS"
-AC_SUBST(LDADD)
 
 
 

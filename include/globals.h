@@ -17,10 +17,8 @@
  * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
  */
 
+#ifndef _GLOBALS_H_
+#define _GLOBALS_H_
 
-// IDs for the controls and the menu commands
-enum {
-	// menu items
-	Help_About = 100,
-	File_Quit,
-};
+
+#endif // _GLOBALS_H_

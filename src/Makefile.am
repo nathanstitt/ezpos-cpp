@@ -1,15 +1,13 @@
 bin_PROGRAMS = ezpos
 
-ezpos_SOURCES = ezpos.cc mainframe.cc log.cc
+ezpos_SOURCES = ezpos.cc sale_frame.cc control_frame.cc control_panel.cc log.cc item.cc item_lookup_panel.cc item_lookup_dialog.cc
 
-SUBDIRS = sql
-
-INCLUDES = -I../  -I@top_srcdir@/include
+INCLUDES = -I../  -I@top_srcdir@/include $(TMPLSQL_CFLAGS)
 
 CXXFLAGS = -Wall $(OPTIMIZATION) $(WX_CXXFLAGS)
 
 LDADD = \
-sql/libsql.a \
-$(WX_LIBS) 
+$(WX_LIBS) \
+$(TMPLSQL_LIBS)
 
 
