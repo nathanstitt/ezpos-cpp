@@ -180,10 +180,15 @@ item_lookup_panel::select(){
 		delete dialog;
 		if ( itm.is_set() ) {
 			*h << "insert into item_codes ( code,item ) values ( "
-			   << tmplsql::rdms::quote( itm.code.c_str(),true )
-			   << ","
 			   << tmplsql::rdms::quote( code.c_str(),true )
+			   << ","
+			   <<  itm.get_id()
 			   << ")";
+			std::cerr << "insert into item_codes ( code,item ) values ( "
+				  << tmplsql::rdms::quote( code.c_str(),true )
+				  << ","
+				  << itm.get_id()
+				  << ")";
 			if ( ! h->exec() ){
 				item_id_ = 0;
 				wxString str;

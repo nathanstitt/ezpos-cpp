@@ -42,7 +42,7 @@ BEGIN_EVENT_TABLE(sale_frame, wxFrame)
 	EVT_MENU( FINALIZE_SALE, sale_frame::finalize_sale )
 END_EVENT_TABLE();
 
-static const double tax_rate = .06725;
+static const double tax_rate = 0.0;
 
 
 
@@ -118,8 +118,11 @@ sale_frame::finalize_sale(){
 	payment_dialog *payment = new payment_dialog( this , (item_grid_->total() * tax_rate ) + item_grid_->total() );
 	if ( payment->ShowModal() == wxOK ){
 		if (  this->save_items( payment->get_method() ) ) {
-	std::cout << "1Rec: " << payment->get_amount() << "\n";
-			this->print_recipt( payment->get_method(),payment->get_amount() );
+			if ( wxMessageBox("Print Receipt?",
+                              "Print Receipt?",
+                               wxYES_NO | wxICON_QUESTION ) == wxYES ) {
+				this->print_recipt( payment->get_method(),payment->get_amount() );
+			}
 		}
 		item_grid_->clear();
 	}
@@ -252,12 +255,9 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 //	std::ofstream fout( "print.txt" );
 	double total = 0;
 	if ( fout ) {
-		fout << "                  AllMed" << std::endl;
+		fout << "             Alliance Medical" << std::endl;
 		fout << "              www.allmed.net" << std::endl;
-		fout << "              12412 E. 40 Hwy" << std::endl;
-		fout << "              Crysler Center" << std::endl;
-		fout << "              Independence MO" << std::endl;
-		fout << "              (816) 350-2113" << std::endl << std::endl;
+		fout << "              (888) 633-6908" << std::endl << std::endl;
 		
 		time_t now =  time(NULL);
 

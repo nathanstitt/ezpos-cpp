@@ -6,7 +6,7 @@ if  [ x$1 == x ]; then
     exit 0
 fi
 
-BASE_URL="http://server/sbt"
+BASE_URL="http://server.office.allmed.net/sbt"
 
 if [ x$2 != x ]; then
     BASE_URL=$2
@@ -28,9 +28,9 @@ psql ezpos -c "UPDATE arinvt set item=trim(both ' ' from item ),descrip2=trim(bo
 
 psql ezpos -c "delete from items"
 
-psql ezpos -c "select setval('items_seq',0)"
+psql ezpos -c "select setval('items_seq',1)"
 
-psql ezpos -c "insert into items select nextval('items_seq'),trim(both ' ' from item),trim(both ' ' from descrip2), onhand,trim(both ' ' from unitmeasre),price from sbt_inv where descrip2 != '' and unitmeasre !=''"
+psql ezpos -c "insert into items select nextval('items_seq'),trim(both ' ' from item),trim(both ' ' from descrip2), onhand,trim(both ' ' from unitmeasre),price from arinvt where descrip2 != '' and unitmeasre !=''"
 
 psql ezpos -c "insert into item_codes select code,id from items"
 

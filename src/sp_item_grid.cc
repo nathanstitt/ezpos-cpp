@@ -94,11 +94,11 @@ struct pv_item_grid : public wxGrid {
 		std::cout << "Width: " << width << " " << this->GetClientSize().GetWidth() << "\n";
 
 		this->SetColSize( 0, (int)(width * .2 ) );
-		this->SetColSize( 1, (int)(width * .4 ) );
+		this->SetColSize( 1, (int)(width * .35 ) );
 		this->SetColSize( 2, (int)(width * .1 ) );
 		this->SetColSize( 3, (int)(width * .08 ) );
-		this->SetColSize( 4, (int)(width * .08 ) );
-		this->SetColSize( 5, (int)(width * .12 ) );
+//		this->SetColSize( 4, (int)(width * .08 ) );
+//		this->SetColSize( 5, (int)(width * .1 ) );
 
 		event.Skip();
 
@@ -252,13 +252,13 @@ sp_item_grid::add_item( const item& itm ){
 	int row = grid_->GetNumberRows() - 1;
 
 	grid_->SetCellValue( row, 0, itm.code );
-	grid_->SetReadOnly( row, 0,true );
+//	grid_->SetReadOnly( row, 0,true );
 
 	grid_->SetCellValue( row, 1, itm.descrip );
-	grid_->SetReadOnly( row, 1,true );
+//	grid_->SetReadOnly( row, 1,true );
 
 	grid_->SetCellValue( row, 2, itm.um );
-	grid_->SetReadOnly( row, 2,true );
+//	grid_->SetReadOnly( row, 2,true );
 
 	double price;
 	if ( ! itm.price.ToDouble(&price) ){

@@ -9,7 +9,7 @@
 #include "sp_total_panel.h"
 #include "wx/string.h"
 
-static const double tax_rate = .06725;
+static const double tax_rate = 0.0;
 
 sp_total_panel::sp_total_panel( sale_frame *parent,int id ) :
 	wxPanel( parent,id ),
