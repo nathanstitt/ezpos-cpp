@@ -14,7 +14,7 @@
 #include <wx/layout.h>
 #include <wx/listctrl.h>
 #include <iostream>
-
+#include <vector>
 
 
 
@@ -32,6 +32,8 @@ public:
 			parent_->select();
 		} else if ( WXK_TAB == event.KeyCode() ) {
 			parent_->refresh();		
+		} else if ( WXK_DOWN == event.KeyCode() ) {
+			parent_->select_list();
 		} else {
 			event.Skip();
 		}
@@ -55,8 +57,8 @@ public:
 	{
 		    this->InsertColumn(0, "Item Code");
 		    this->InsertColumn(1, "Description");
-		    //m_listCtrl->SetItemCount(1000000);
 	}
+
 	void on_size( wxSizeEvent& event ) {
 		int width = this->GetClientSize().GetWidth();
 		int col1,col2;
@@ -72,6 +74,24 @@ public:
 		this->SetColumnWidth(1, col2 );
 		event.Skip();
 	}
+
+	void on_char(wxKeyEvent& event){
+	
+		if ( WXK_TAB == event.KeyCode() ) {
+			parent_->select_text_entry();
+		} else if (WXK_RETURN ==  event.KeyCode()) {
+			parent_->select();
+		}
+
+		event.Skip();
+
+	}
+
+	void on_select( wxListEvent& event) {
+		std::cout << event.GetIndex() << " selected\n";
+		parent_->list_selected( event.GetIndex() );
+	}
+
 private:
 	item_lookup_panel *parent_;
  	DECLARE_EVENT_TABLE();
@@ -80,10 +100,9 @@ private:
 
 BEGIN_EVENT_TABLE( item_lookup_list_ctrl, wxListCtrl)
  	EVT_SIZE(item_lookup_list_ctrl::on_size)
+	EVT_LIST_ITEM_SELECTED(-1, item_lookup_list_ctrl::on_select )
+	EVT_CHAR  (item_lookup_list_ctrl::on_char)
 END_EVENT_TABLE()
-
-
-
 
 
 item_lookup_panel::item_lookup_panel( item_lookup_dialog *parent ) :
@@ -117,11 +136,13 @@ item_lookup_panel::item_lookup_panel( item_lookup_dialog *parent ) :
 	list_ctrl_ = new item_lookup_list_ctrl(this);
 	list_ctrl_->SetConstraints(c);
 	
-
-
 	this->SetAutoLayout( TRUE );
 }
 
+void
+item_lookup_panel::select_list(){
+	list_ctrl_->SetFocus();
+}
 
 void
 item_lookup_panel::select(){
@@ -134,15 +155,41 @@ item_lookup_panel::select(){
 
 void
 item_lookup_panel::refresh(){
-	if ( this->select_current() ){
-		item_id_ = rs.front()->field<0>()->get();
-	} else {
-		std::cout << "not found!\n";
+	std::cout << "refresh called\n";
+	list_ctrl_->DeleteAllItems();
+	tmplsql::sql_ptr sql;
+	(*sql) << "SELECT code,(select description from items where items.id = item_codes.item) from item_codes where code like '"
+	       << tmplsql::rdms::quote( item_ctrl_->GetValue().c_str(),false ) << "%'  order by code limit 30";
+	typedef std::list< std::vector<std::string>* >  results_t;
+	results_t results;
+	tmplsql::rdms::selector<results_t> selecter( sql );
+	std::pair<int,int> res_count = selecter.exec( results );
+
+	std::cout << "found: " << res_count.first << " rows and " << res_count.second << " columns\n";
+	for ( results_t::iterator row = results.begin(); results.end() != row; row++ ){
+		std::cout << "Inserting: " << (*(*row))[0] << ":" << (*(*row))[1] << std::endl;
+		long index = list_ctrl_->InsertItem( list_ctrl_->GetItemCount(),  (*(*row))[0].c_str() );
+		if ( index != -1 )
+			list_ctrl_->SetItem( index , 1, (*(*row))[1].c_str() );
 	}
 
-	std::cout << "refresh called\n";
 }
 
+void
+item_lookup_panel::select_text_entry(){
+	item_ctrl_->SetFocus();
+	item_ctrl_->SetInsertionPointEnd();
+}
+
+void
+item_lookup_panel::list_selected( long index ){
+	wxListItem li;
+	li.m_itemId = index;
+	list_ctrl_->GetItem( li );
+
+	std::cout << "Getting info on " << li.m_itemId << " " << li.m_text << "\n";
+	item_ctrl_->SetValue( li.m_text );
+}
 
 int
 item_lookup_panel::get_item_id(){

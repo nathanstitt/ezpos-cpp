@@ -26,6 +26,9 @@ public:
 	item_lookup_panel( item_lookup_dialog *parent );
 	void select();
 	void refresh();
+	void select_list();
+	void select_text_entry();
+	void list_selected( long index );
 	int get_item_id();
 private:
 	enum {
@@ -45,7 +48,6 @@ private:
 	int item_id_;
 
 	bool select_current();
-
 	//	DECLARE_EVENT_TABLE();
 };
 

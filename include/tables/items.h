@@ -67,6 +67,21 @@ namespace tmplsql {
                         };
 
 
+                        //! field item
+                        template< typename T = null_observer<str_t> >
+                        struct item : public field<str_t,T> {
+                                //! ctor
+                                item() : field<str_t, T >( "item","items" ) {
+                                }
+                                //! copy ctor
+                                item( const item& ptr) : field<str_t,T >( ptr )  { }
+                                //! clone field instance
+                                virtual item<T>* clone() const { return new item<T>( *this );  }
+                                //! create new instance
+                                virtual item<T>* create() const { return new item<T>(); }
+
+                        };
+
                         //! field onhand
                         template< typename T = null_observer<int_t> >
                         struct onhand : public field<int_t,T> {
@@ -82,6 +97,20 @@ namespace tmplsql {
 
                         };
 
+                        //! field price
+                        template< typename T = null_observer<int_t> >
+                        struct price : public field<int_t,T> {
+                                //! ctor
+                                price() : field<int_t, T >( "price","items" ) {
+                                }
+                                //! copy ctor
+                                price( const price& ptr) : field<int_t,T >( ptr )  { }
+                                //! clone field instance
+                                virtual price<T>* clone() const { return new price<T>( *this );  }
+                                //! create new instance
+                                virtual price<T>* create() const { return new price<T>(); }
+
+                        };
 
                         //! field um
                         template< typename T = null_observer<str_t> >

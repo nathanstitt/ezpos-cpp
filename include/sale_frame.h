@@ -11,9 +11,16 @@
 #include "wx/wx.h"
 #include "wx/frame.h"
 #include "control_frame.h"
+#include <vector>
+class sp_ctrl_panel;
+class sp_total_panel;
+class sp_item_grid;
 
 // Define a new frame type: this is going to be our sale frame
 class sale_frame : public wxFrame {
+	friend class sp_ctrl_panel;
+	friend class sp_total_panel;
+	friend class sp_item_grid;
 public:
 	// ctor(s)
 	sale_frame( control_frame *parent );
@@ -22,6 +29,8 @@ public:
 	void on_about(wxCommandEvent& event);
 	void on_abort(wxCommandEvent& event);
 	void on_close(wxCommandEvent& event);
+	void new_sale();
+	void add_item();
 private:
 	control_frame *parent_;
 
@@ -30,7 +39,15 @@ private:
 		Help_About = 100,
 		File_Ring_Sale,
 		File_Quit,
+		NEW_SALE,
+		ADD_ITEM,
+		CTRL_PANEL,
+		TOTAL_PANEL,
+		ITEM_GRID,
 	};
+	sp_ctrl_panel *ctrl_panel_;
+	sp_total_panel *total_panel_;
+	sp_item_grid *item_grid_;
 
 	// any class wishing to process wxWindows events must use this macro
 	DECLARE_EVENT_TABLE();

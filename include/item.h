@@ -28,6 +28,8 @@ class item {
 public:
 	item( int id );
 
+	std::string get_item();
+
 	std::string get_desc();
 	bool set_desc( const std::string& desc );
 
@@ -39,6 +41,9 @@ public:
 
 	bool get_inactive();
 	bool set_inactive( bool status );
+
+	double get_price();
+		
 private:
 	
 	// various database fields used
@@ -46,7 +51,9 @@ private:
 		tmplsql::tables::items::description<>,
 		tmplsql::tables::items::onhand<>,
 		tmplsql::tables::items::um<>,
-		tmplsql::tables::items::inactive<>
+		tmplsql::tables::items::inactive<>,
+		tmplsql::tables::items::price<>,
+	        tmplsql::tables::items::item<>
 	> tuple_type;
 	tmplsql::tables::items::id<> where_;
 	tmplsql::recordset<tuple_type> rs;

@@ -66,3 +66,14 @@ bool
 item::set_inactive( bool status ){
 	return rs.front()->field<3>()->set( status );
 }
+
+double
+item::get_price(){
+	return rs.front()->field<4>()->get();
+}
+
+
+std::string
+item::get_item(){
+	return rs.front()->field<5>()->get();
+}

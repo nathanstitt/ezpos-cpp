@@ -63,6 +63,7 @@ control_panel::on_ring_sale(wxCommandEvent& WXUNUSED(event))
 	sale_frame *frame = new sale_frame( parent_ );
 	frame->Show(true);
 	parent_->Show(false);
+	frame->new_sale();
 }
 
 

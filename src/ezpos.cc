@@ -74,6 +74,7 @@ IMPLEMENT_APP(ezpos)
 	utils::log_control::initialize_logging( std::cout,LOG_DEBUG );
 	tmplsql::rdms::connection_string cs;
 	cs.dbname = "ezpos";
+	cs.host = "postgres";
 	tmplsql::rdms::initialize( 2, cs );
 
         // Create the main application window
