@@ -1,7 +1,18 @@
-AC_INIT(src/ezpos.cc)
+AC_INIT(configure.in)
+AM_INIT_AUTOMAKE([ezpos], [0.1])
 AM_CONFIG_HEADER(config.h)
 
 AC_CANONICAL_SYSTEM
+
+AC_PROG_RANLIB
+AC_PROG_CXX
+AC_PROG_INSTALL
+AC_PROG_MAKE_SET
+AM_PROG_LIBTOOL
+AM_SANITY_CHECK
+
+
+
 
 PACKAGE=EZPOS
 AH_TEMPLATE( [ PACKAGE ],[ User friendly name of program ] )
@@ -29,24 +40,10 @@ AC_DEFINE_UNQUOTED(PACKAGE_VERSION, "${PACKAGE_VERSION}")
 AC_SUBST(PACKAGE_VERSION)
 
 
-
-
-
-AM_INIT_AUTOMAKE($PACKAGE, $VERSION, no-define)
-
-AC_PROG_RANLIB
-AC_PROG_CXX
-AC_PROG_INSTALL
-AC_PROG_MAKE_SET
-AM_PROG_LIBTOOL
-AM_SANITY_CHECK
-
 AC_ARG_ENABLE(debug,
      [  --enable-debug          Turn on debugging],
      [debug=true],[debug=false])
-AM_CONDITIONAL(DEBUG, test x$debug = xtrue)
 
-	AC_DEFINE_UNQUOTED(DEBUG, 1,"Is this a debug build")
 
 if test x$debug = xtrue; then
 	AC_DEFINE_UNQUOTED(DEBUG, 1,"Is this a debug build")
@@ -58,20 +55,6 @@ fi
 AC_SUBST(OPTIMIZATION)
 
 
-
-AM_PATH_TMPLSQLCONFIG(0.2.0, tmplsql=1)
-if test "$tmplsql" != 1; then
-    AC_MSG_ERROR([
-     	   tmplsql must be installed on your system
-     	   but tmplsql-config script couldn't be found.
-     
-     	   Please check that tmplsql-config is in path, the directory
-     	   where tmplsql libraries are installed (returned by
-   	   'tmplsql-config --libs' command) is in LD_LIBRARY_PATH or
-  	   equivalent variable and tmplsql version is 2.3.2 or above.
-    ])
-fi
-
 CPPFLAGS="$CPPFLAGS $TMPLSQL_CPPFLAGS"
 CXXFLAGS="$CXXFLAGS $TMPLSQL_CXXFLAGS_ONLY"
 CFLAGS="$CFLAGS $TMPLSQL_CFLAGS_ONLY"
@@ -81,6 +64,9 @@ AC_SUBST(CPPFLAGS)
 
 AC_SUBST(TMPLSQL_CFLAGS)
 AC_SUBST(TMPLSQL_LIBS)
+
+WX_LIBS=`wx-config --libs`
+AC_SUBST(WX_LIBS)
 
 AC_OUTPUT(
 	Makefile
