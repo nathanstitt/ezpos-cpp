@@ -81,19 +81,15 @@ IMPLEMENT_APP(ezpos)
         bool ezpos::OnInit()
 {
 
-	int fd = open( def::printer_port, O_RDWR | O_NOCTTY );
-	if (fd <0) { perror( def::printer_port ); exit(-1); }
-	tcgetattr(fd,&oldtio); /* save current serial port settings */
-
-	std::cout << "Current Settings: " << oldtio.c_cflag << std::endl;
-	
-	newtio.c_cflag = B9600 | CS8;
-
-	std::cout << "New Settings: " << newtio.c_cflag << std::endl;
-	newtio.c_oflag = ONLCR;
-
-	tcflush(fd, TCIFLUSH);
-	tcsetattr(fd,TCSANOW,&newtio);
+//	int fd = open( def::printer_port, O_RDWR | O_NOCTTY );
+//	if (fd <0) { perror( def::printer_port ); exit(-1); }
+//	tcgetattr(fd,&oldtio); /* save current serial port settings */
+//	std::cout << "Current Settings: " << oldtio.c_cflag << std::endl;
+//	newtio.c_cflag = B9600 | CS8;
+//	std::cout << "New Settings: " << newtio.c_cflag << std::endl;
+//	newtio.c_oflag = ONLCR;
+//	tcflush(fd, TCIFLUSH);
+//	tcsetattr(fd,TCSANOW,&newtio);
 
 	utils::log_control::initialize_logging( std::cout,LOG_DEBUG );
 	tmplsql::rdms::connection_string cs;

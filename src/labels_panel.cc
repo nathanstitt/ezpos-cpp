@@ -119,7 +119,8 @@ labels_panel::labels_panel( labels_frame *parent ) :
 
 void
 labels_panel::print(){
-	std::ofstream prn("/dev/lp0", std::ios::out);
+//	std::ofstream prn("/dev/lp0", std::ios::out);
+	std::ofstream prn("/tmp/label", std::ios::out);
 	wxString price = price_->GetValue();
 	wxString descrip = descrip_->GetValue();
 	descrip.Replace( "\"","\\\"", true );

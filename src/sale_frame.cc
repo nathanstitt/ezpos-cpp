@@ -220,7 +220,7 @@ void sale_frame::on_close(wxCloseEvent& event)
 
 void sale_frame::on_about(wxCommandEvent& WXUNUSED(event))
 {
-	wxMessageBox(_T("EZPOS Program\n© 2002 Alliance Medical.\nCreated by Nathan Stitt"),
+	wxMessageBox(_T("EZPOS Program\nÂ© 2002 Alliance Medical.\nCreated by Nathan Stitt"),
 		     _T("About Program"), wxOK | wxICON_INFORMATION, this);
 }
 
@@ -264,7 +264,7 @@ sale_frame::update_total(double value){
 void
 sale_frame::open_drawer(){
 	std::cout << "Open Drawer" << std::endl;
-	std::ofstream fout( def::drawer_port, std::ios::out );
+	std::ofstream fout( def::drawer_port );
 	if ( fout ) {
 		fout << def::drawer_char;
 	}
@@ -276,15 +276,16 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 
 	sp_item_grid::items_t items = item_grid_->get_items();
 	std::cout << "Printing" << std::endl;
-	std::ofstream fout( def::printer_port, std::ios::out );
-	// std::ofstream fout( "print.txt" );
-	
+	std::ofstream fout( def::printer_port );
+//      std::ofstream fout( "/tmp/print.txt" );
+
 	double total = 0;
 	if ( fout ) {
-		fout << "                  ALLMED" << std::endl;
-		fout << "   12412, 40 Highway Independance, MO 64055" << std::endl;
-		fout << "              www.allmed.net" << std::endl;
-		fout << "              (816) 350-2113" << std::endl << std::endl;
+		fout << "               ALLMED" << std::endl;
+		fout << " 12412, 40 Hwy Independance, MO 64055" 
+		     << std::endl;
+		fout << "         www.allmed.net" << std::endl;
+		fout << "        (816) 350-2113" << std::endl << std::endl;
 		
 		time_t now =  time(NULL);
 
@@ -295,7 +296,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 
 		fout <<  buf << std::endl;
 
-		fout << "----------------------------------------" << std::endl;
+		fout << "---------------------------------------" << std::endl;
 
 		
 		for ( sp_item_grid::items_t::const_iterator item = items.begin(); items.end() != item; item++ ){
@@ -332,7 +333,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 
 			total += ( item->price * item->qty );
 		}
-		fout << "----------------------------------------";
+		fout << "-----------------------------------------";
 		fout << std::endl << std::endl;
 
 		fout << "SUB TOTAL";
@@ -380,8 +381,9 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 			fout << ( total-amount_rec );
 		}
 
-		fout << std::endl << std::endl << "               THANK YOU!";
-		for ( int i = 0; i<7; i++ ) {
+		fout << std::endl
+		     << std::endl << "               THANK YOU!";
+		for ( int i = 0; i<9; i++ ) {
 			fout << std::endl;
 		}
 	} else {
