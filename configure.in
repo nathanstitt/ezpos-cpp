@@ -1,5 +1,5 @@
 AC_INIT(src/ezpos.cc)
-AM_CONFIG_HEADER(config.h)
+AC_CONFIG_HEADERS(config.h)
 
 AC_CANONICAL_SYSTEM
 
