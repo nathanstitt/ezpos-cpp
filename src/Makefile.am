@@ -12,8 +12,8 @@ sp_ctrl_panel.cc \
 sp_total_panel.cc \
 sp_item_grid.cc \
 payment_dialog.cc \
-load_inventory_frame.cc \
-load_inventory_panel.cc \
+labels_frame.cc \
+labels_panel.cc \
 doubledlg.cc
 
 INCLUDES = -I../  -I@top_srcdir@/include 

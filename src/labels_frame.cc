@@ -7,12 +7,12 @@
 
 
 
-#include "load_inventory_frame.h"
-#include "load_inventory_panel.h"
+#include "labels_frame.h"
+#include "labels_panel.h"
 
 #include "control_frame.h"
 
-load_inventory_frame::load_inventory_frame( control_frame *parent ) :
+labels_frame::labels_frame( control_frame *parent ) :
 	wxFrame( parent, -1, "Inventory Management", wxDefaultPosition, wxSize(450, 200) ),
 	parent_ ( parent )
 {
@@ -30,30 +30,30 @@ load_inventory_frame::load_inventory_frame( control_frame *parent ) :
         // ... and attach this menu bar to the frame
         this->SetMenuBar(menu_bar);
 
-	panel_=new load_inventory_panel( this );
+	panel_=new labels_panel( this );
 
 }
 
 void 
-load_inventory_frame::on_quit(wxCommandEvent& WXUNUSED(event)) {
+labels_frame::on_quit(wxCommandEvent& WXUNUSED(event)) {
 	parent_->Show(true);
 	this->Destroy();
 }
 
 
 void
-load_inventory_frame::on_import(wxCommandEvent& WXUNUSED(event)) {
+labels_frame::on_import(wxCommandEvent& WXUNUSED(event)) {
 	wxMessageBox("Sorry, this function is not implemented yet.", "Not implemented.", wxICON_HAND | wxOK , this );
 }
 
 void
-load_inventory_frame::on_close(wxCloseEvent& event) {
+labels_frame::on_close(wxCloseEvent& event) {
 	parent_->Show(true);
 	this->Destroy();
 }
 
-BEGIN_EVENT_TABLE(load_inventory_frame, wxFrame )
-	EVT_MENU( Inv_File_Quit,  load_inventory_frame::on_quit )
-        EVT_MENU( Inv_File_Import, load_inventory_frame::on_import )
-	EVT_CLOSE( load_inventory_frame::on_close )
+BEGIN_EVENT_TABLE(labels_frame, wxFrame )
+	EVT_MENU( Inv_File_Quit,  labels_frame::on_quit )
+        EVT_MENU( Inv_File_Import, labels_frame::on_import )
+	EVT_CLOSE( labels_frame::on_close )
 END_EVENT_TABLE()

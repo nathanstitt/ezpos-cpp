@@ -15,7 +15,7 @@
 //#include "truck.xpm"
 
 #include "sale_frame.h"
-#include "load_inventory_frame.h"
+#include "labels_frame.h"
 #include "payment_dialog.h"
 #include <stdio.h>
 #include <fcntl.h>
@@ -35,7 +35,7 @@ BEGIN_EVENT_TABLE(control_panel, wxPanel)
 	EVT_BUTTON(Button_Ring_Sale, control_panel::on_ring_sale)
 	EVT_BUTTON(Button_Item_Lookup, control_panel::on_item_lookup)
 
-	EVT_BUTTON(Button_Load, control_panel::on_load_items)
+	EVT_BUTTON(Button_Load, control_panel::on_labels)
 END_EVENT_TABLE()
 
 
@@ -68,9 +68,9 @@ control_panel::control_panel( control_frame *parent ) :
 	c->right.SameAs(this,wxRight);
 	c->left.SameAs(this,wxLeft );
 	c->bottom.SameAs(this,wxBottom);
-	load_ = new wxBitmapButton(this, Button_Load, wxBitmap(barcode_xpm) );
-	load_->SetToolTip("Load Inventory");
-	load_->SetConstraints(c);
+	labels_ = new wxBitmapButton(this, Button_Load, wxBitmap(barcode_xpm) );
+	labels_->SetToolTip("Print Pricing Labels");
+	labels_->SetConstraints(c);
 
 	this->SetAutoLayout( TRUE );
 }
@@ -86,11 +86,10 @@ control_panel::on_ring_sale(wxCommandEvent& WXUNUSED(event)) {
 
 
 void
-control_panel::on_load_items(wxCommandEvent& WXUNUSED(event)) {
-	load_inventory_frame *frame = new load_inventory_frame( parent_ );
+control_panel::on_labels(wxCommandEvent& WXUNUSED(event)) {
+	labels_frame *frame = new labels_frame( parent_ );
 	frame->Show(true);
 	parent_->Show(false);
-
 }
 
 
