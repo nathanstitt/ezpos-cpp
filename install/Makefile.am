@@ -1,1 +1,1 @@
-bin_SCRIPTS = ezpos_sum.sh
+bin_SCRIPTS = ezpos_sum.sh ezpos_condensed_sales_report.sh ezpos_complete_sales_report.sh
