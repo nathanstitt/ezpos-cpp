@@ -25,7 +25,8 @@
 #include "wx/wx.h"
 item::item( int id ) :
 	id_ ( id ),
-	is_set_(false)
+	is_set_(false),
+	qty( 0 )
 {
 	this->set_id( id );
 }
@@ -33,7 +34,8 @@ item::item( int id ) :
 
 
 item::item() :
-	is_set_(false)
+	is_set_(false),
+	qty( 0 )
 { }
 
 bool
@@ -57,13 +59,13 @@ item::set_id( int id ){
 		descrip = row[1];
 		onhand = row[2];
 		um=row[3];
-		char *temp;
+		// 		char *temp;
 	
-		std::stringstream ss;
-		ss.setf( std::ios::fixed, std::ios::floatfield);
-		ss << std::setprecision(2) << strtod(row[4],&temp);
+// 		std::stringstream ss;
+// 		ss.setf( std::ios::fixed, std::ios::floatfield);
+// 		ss << std::setprecision(2) << strtod(row[4],&temp);
 
-		price = ss.str().c_str();
+		price = strtod(row[4],NULL);
 
 		is_set_ = ret_val = true;
 	} else {

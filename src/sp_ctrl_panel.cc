@@ -32,14 +32,26 @@ sp_ctrl_panel::sp_ctrl_panel( sale_frame *parent,int id ) :
 	add_item_ = new wxButton(this,ADD_ITEM,"Add Item ( F9 )");
 	add_item_->SetConstraints(c);
 
+
 	c = new wxLayoutConstraints;
 	c->centreX.SameAs( this,wxCentreX );
 	c->top.SameAs(this, wxTop,100 );
 	c->width.PercentOf( this,wxWidth,65 );
 	c->height.AsIs();
 
+	open_drawer_ = new wxButton(this,OPEN_DRAWER,"Open Drawer ( F11 )");
+	open_drawer_->SetConstraints(c);
+
+
+	c = new wxLayoutConstraints;
+	c->centreX.SameAs( this,wxCentreX );
+	c->top.SameAs(this, wxTop,140 );
+	c->width.PercentOf( this,wxWidth,65 );
+	c->height.AsIs();
+
 	finalize_sale_ = new wxButton(this,FINALIZE_SALE,"Finalize Sale ( F12 )");
 	finalize_sale_->SetConstraints(c);
+
 
 	this->SetAutoLayout( TRUE );
 
@@ -61,6 +73,10 @@ sp_ctrl_panel::add_item(wxCommandEvent& WXUNUSED(event)){
 }
 
 
+void
+sp_ctrl_panel::open_drawer(wxCommandEvent& WXUNUSED(event)){
+	parent_->open_drawer();
+}
 
 void
 sp_ctrl_panel::on_key( wxKeyEvent& event ){
@@ -82,7 +98,9 @@ BEGIN_EVENT_TABLE(sp_ctrl_panel, wxPanel)
 	EVT_BUTTON(NEW_SALE, sp_ctrl_panel::new_sale )
 	EVT_BUTTON(ADD_ITEM, sp_ctrl_panel::add_item )
 	EVT_BUTTON(FINALIZE_SALE,sp_ctrl_panel::finalize_sale )
+	EVT_BUTTON(OPEN_DRAWER,sp_ctrl_panel::open_drawer )
 	EVT_KEY_DOWN( sp_ctrl_panel::on_key )
+	
 END_EVENT_TABLE()
 
 

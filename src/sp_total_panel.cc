@@ -9,7 +9,7 @@
 #include "sp_total_panel.h"
 #include "wx/string.h"
 
-static const double tax_rate = 0.0;
+#include "defaults.h"
 
 sp_total_panel::sp_total_panel( sale_frame *parent,int id ) :
 	wxPanel( parent,id ),
@@ -44,7 +44,7 @@ sp_total_panel::sp_total_panel( sale_frame *parent,int id ) :
 
 void
 sp_total_panel::set_value( double value ){
-	total_->SetLabel( wxString::Format("%.2f\n%.2f\n%.2f",value,( value * tax_rate ) , value + ( value * tax_rate ) ) );
+	total_->SetLabel( wxString::Format("%.2f\n%.2f\n%.2f",value,( value * def::tax_rate ) , value + ( value * def::tax_rate ) ) );
 }
 
 void

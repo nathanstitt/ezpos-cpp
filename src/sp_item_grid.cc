@@ -221,8 +221,12 @@ sp_item_grid::get_items(){
 		i.code =  grid_->GetCellValue(row,0);
 		i.descrip = grid_->GetCellValue(row,1);
 		i.um = grid_->GetCellValue(row,2);
-		i.price = grid_->GetCellValue(row,3);
-		i.qty = grid_->GetCellValue(row,4);
+		double p;
+		grid_->GetCellValue(row,3).ToDouble( &p );
+		i.price = p;
+		long q;
+		grid_->GetCellValue(row,4).ToLong( &q );
+		i.qty = q;
 		items.push_back(i);
 	}
 	return items;
@@ -257,14 +261,14 @@ sp_item_grid::add_item( const item& itm ){
 	grid_->SetCellValue( row, 2, itm.um );
 //	grid_->SetReadOnly( row, 2,true );
 
-	double price;
-	if ( ! itm.price.ToDouble(&price) ){
-		wxString str;
-		str << "Couln't convert price " << itm.price << " to double\n";
-		wxMessageBox(str, "Error", wxICON_HAND | wxOK , this );
-	}
+// 	double price;
+// 	if ( ! itm.price.ToDouble(&price) ){
+// 		wxString str;
+// 		str << "Couln't convert price " << itm.price << " to double\n";
+// 		wxMessageBox(str, "Error", wxICON_HAND | wxOK , this );
+// 	}
 
-	grid_->SetCellValue( row, 3,  wxString::Format("%.2f", price ) );
+	grid_->SetCellValue( row, 3,  wxString::Format("%.2f", itm.price ) );
 	grid_->SetCellAlignment(wxALIGN_RIGHT,row,3);
 	grid_->SetCellEditor( row,3,new float_cell_editor( this ) );
 
@@ -274,7 +278,7 @@ sp_item_grid::add_item( const item& itm ){
 
 	grid_->SetCellEditor( row, 4, new int_cell_editor( this ) );
 	
-	grid_->SetCellValue( row, 5, wxString::Format("%.2f",price ) );
+	grid_->SetCellValue( row, 5, wxString::Format("%.2f",itm.price ) );
 	grid_->SetCellAlignment(wxALIGN_RIGHT,row,5);
 	grid_->SetReadOnly( row, 5,true );
 

@@ -176,7 +176,9 @@ labels_panel::get_item(){
 		std::cout << itm.code << std::endl;
 		item_->SetValue( itm.code );
 		descrip_->SetValue( itm.descrip );
-		price_->SetValue( itm.price );
+		wxString p;
+		p<<itm.price;
+		price_->SetValue( p );
 	}
 
 }

@@ -60,8 +60,12 @@ AC_SUBST(OPTIMIZATION)
 
 TMPLSQL_CFLAGS=`tmplsql-config --cflags`
 AC_SUBST(TMPLSQL_CFLAGS)
+
 TMPLSQL_LIBS=`tmplsql-config --libs`
 AC_SUBST(TMPLSQL_LIBS)
+
+WX_CXXFLAGS=`wx-config --cxxflags`
+AC_SUBST(WX_CXXFLAGS)
 
 WX_LIBS=`wx-config --libs`
 AC_SUBST(WX_LIBS)

@@ -21,6 +21,7 @@
 #include "globals.h"
 #include "config.h"
 #include "sp_ctrl_panel.h"
+#include "defaults.h"
 #include "sp_total_panel.h"
 #include "sp_item_grid.h"
 #include "item_lookup_dialog.h"
@@ -42,11 +43,8 @@ BEGIN_EVENT_TABLE(sale_frame, wxFrame)
 	EVT_MENU( NEW_SALE, sale_frame::new_sale )
 	EVT_MENU( ADD_ITEM, sale_frame::add_item )
 	EVT_MENU( FINALIZE_SALE, sale_frame::finalize_sale )
+	EVT_MENU( OPEN_DRAWER, sale_frame::open_drawer )
 END_EVENT_TABLE();
-
-static const double tax_rate = 0.0;
-
-static const char *RECEIPT_PORT = "/dev/ttyS0";
 
 
 // frame constructor
@@ -62,6 +60,7 @@ sale_frame::sale_frame( control_frame *parent ) :
 	wxMenu *menu_ops = new wxMenu;
 	menu_ops->Append( NEW_SALE, "&New Sale\tF8",  "Ring New Sale");
 	menu_ops->Append( ADD_ITEM, "&Add Item\tF9",  "Add Item");
+	menu_ops->Append( OPEN_DRAWER, "&Open Drawer\tF11",  "Open Drawer");
 	menu_ops->Append( FINALIZE_SALE, "&Finalize Sale\tF12", "Finalize Sale");
 
 	wxMenu *menu_about = new wxMenu;
@@ -117,8 +116,9 @@ sale_frame::on_abort(wxCommandEvent& WXUNUSED(event))
 
 void
 sale_frame::finalize_sale(){
-	payment_dialog *payment = new payment_dialog( this , (item_grid_->total() * tax_rate ) + item_grid_->total() );
+	payment_dialog *payment = new payment_dialog( this , (item_grid_->total() * def::tax_rate ) + item_grid_->total() );
 	if ( payment->ShowModal() == wxOK ){
+		
 		this->save_items( payment->get_method() );
 // 		if (  this->save_items( payment->get_method() ) ) {
 // 			if ( wxMessageBox("Print Receipt?",
@@ -132,6 +132,7 @@ sale_frame::finalize_sale(){
 	payment->Destroy();
 
 }
+
 
 bool
 sale_frame::save_items( const wxString& payment_method ){
@@ -150,15 +151,19 @@ sale_frame::save_items( const wxString& payment_method ){
 
 
 	for ( sp_item_grid::items_t::iterator item = items.begin(); items.end() != item;  item++ ){
-			
-		*sql << "insert into sales_items ( sale,code,descrip,qty,um,price ) values (" 
+		*sql << "insert into sales_items ( sale,code,descrip,qty,um,price,tax ) values (" 
 		     << "( select currval('sales_seq') )" 
 		     << "," << tmplsql::quote( (*item).code.c_str() )
 		     << "," << tmplsql::quote( (*item).descrip.c_str() )
-		     << "," << tmplsql::quote( (*item).qty.c_str() )
+		     << "," << tmplsql::quote( item->qty )
 		     << "," << tmplsql::quote( (*item).um.c_str() )
-		     << "," << tmplsql::quote( (*item).price.c_str() )
-		     << " )";
+		     << "," << tmplsql::quote( item->price )
+		     << ",";
+		sql->setf(std::ios::fixed, std::ios::floatfield);
+		sql->setf(std::ios::right,  std::ios::adjustfield );
+		sql->precision(2);
+		*sql << tmplsql::quote( item->price * def::tax_rate );
+		*sql << " )";
 		std::cout << sql->current_statement() << std::endl;
 		sql->exec();
 	}
@@ -248,26 +253,34 @@ sale_frame::add_item(){
 }
 
 
-
-
 void 
 sale_frame::update_total(double value){
 	total_panel_->set_value( value );
 }
 
 void
+sale_frame::open_drawer(){
+	std::ofstream fout( def::drawer_port, std::ios::app );
+	if ( fout ) {
+		fout << def::drawer_char;
+	}
+	fout.close();
+}
+
+void
 sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 
 	sp_item_grid::items_t items = item_grid_->get_items();
-
-	std::ofstream fout( RECEIPT_PORT, std::ios::app );
-//	std::ofstream fout( "print.txt" );
+	std::cout << "Printing" << std::endl;
+	//	std::ofstream fout( def::printer_port, std::ios::app );
+	std::ofstream fout( "print.txt" );
 	
 	double total = 0;
 	if ( fout ) {
-		fout << "             Alliance Medical" << std::endl;
+		fout << "                  ALLMED" << std::endl;
+		fout << "   12412, 40 Highway Independance, MO 64055" << std::endl;
 		fout << "              www.allmed.net" << std::endl;
-		fout << "              (888) 633-6908" << std::endl << std::endl;
+		fout << "              (816) 350-2113" << std::endl << std::endl;
 		
 		time_t now =  time(NULL);
 
@@ -305,14 +318,15 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 			fout.setf(std::ios::fixed, std::ios::floatfield);
 			fout.setf(std::ios::right,  std::ios::adjustfield );
 			fout.precision(2);
-			double qty;
-			(*item).qty.ToDouble(&qty);
-			double price;
-			(*item).price.ToDouble(&price);
-			fout << ( price * qty ) 
+			
+// 			double qty;
+// 			(*item).qty.ToDouble(&qty);
+// 			double price;
+// 			(*item).price.ToDouble(&price);
+			fout << ( item->price * item->qty ) 
 			     <<  std::endl;
 
-			total += ( price * qty );
+			total += ( item->price * item->qty );
 		}
 		fout << "----------------------------------------";
 		fout << std::endl << std::endl;
@@ -330,10 +344,10 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 		fout.setf(std::ios::fixed, std::ios::floatfield);
 		fout.setf(std::ios::right,  std::ios::adjustfield );
 		fout.precision(2);
-		fout << ( total * tax_rate ) 
+		fout << ( total * def::tax_rate ) 
 		     << std::endl;
 
-		total = ( total * tax_rate ) + total;
+		total = ( total * def::tax_rate ) + total;
 
 		fout << "TOTAL";
 		fout.width(35);
@@ -367,7 +381,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 			fout << std::endl;
 		}
 	} else {
-		std::cerr << "Unable to print to " << RECEIPT_PORT << std::endl;
+		std::cerr << "Unable to print to " << def::printer_port << std::endl;
 	}
 	fout.close();
 }

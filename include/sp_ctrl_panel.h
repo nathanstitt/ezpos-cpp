@@ -18,15 +18,18 @@ private:
 	void new_sale(wxCommandEvent& WXUNUSED(event));
 	void add_item(wxCommandEvent& WXUNUSED(event));
 	void finalize_sale(wxCommandEvent& WXUNUSED(event));
+	void open_drawer(wxCommandEvent& WXUNUSED(event));
 	void on_key(wxKeyEvent& event);
 	sale_frame *parent_;
 	wxButton *add_item_;
 	wxButton *new_sale_;
 	wxButton *finalize_sale_;
+	wxButton *open_drawer_;
 	enum {
 		NEW_SALE,
 		ADD_ITEM,
 		FINALIZE_SALE,
+		OPEN_DRAWER,
 	};
 	DECLARE_EVENT_TABLE();
 };

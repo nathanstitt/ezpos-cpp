@@ -34,8 +34,8 @@ public:
 	wxString descrip;
 	wxString onhand;
 	wxString um;
-	wxString qty;
-	wxString price;
+	int  qty;
+	double price;
 private:
 	int id_;
 	bool is_set_;

@@ -3,8 +3,9 @@ if [ $1 ]; then
 	cd $1
 fi
 
+aclocal
 autoheader
-aclocal -I ./
-autoconf
 automake --add-missing
+autoconf
+
 #./configure --enable-debug

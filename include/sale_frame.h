@@ -30,7 +30,7 @@ public:
 	void on_about(wxCommandEvent& event);
 	void on_abort(wxCommandEvent& event);
 	void on_close(wxCloseEvent& event);
-
+	void open_drawer();
 	void new_sale();
 	void add_item();
 	void finalize_sale();
@@ -53,6 +53,7 @@ private:
 		TOTAL_PANEL,
 		ITEM_GRID,
 		FINALIZE_SALE,
+		OPEN_DRAWER,t
 	};
 	sp_ctrl_panel *ctrl_panel_;
 	sp_total_panel *total_panel_;

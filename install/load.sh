@@ -43,7 +43,7 @@ psql ezpos -a -c "update items set onhand = 0"
 
 psql ezpos -a -c "delete from sales"
 
-psql ezpos -a -c "UPDATE pg_class set reltriggers=count(*) from pg_trigger where relname='item_codes'"
+psql ezpos -a -c "UPDATE pg_class set reltriggers=count(*) from pg_trigger where pg_class.oid=tgrelid and relname='item_codes'"
 
 rm /tmp/arinvt.dbf
 
