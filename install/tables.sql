@@ -17,6 +17,7 @@ create table items (
 );
 
 create index items_indx1 on items(id,onhand);
+create index items_indx2 on items(code);
 
 create table item_codes (
 	code text not null,
@@ -24,6 +25,8 @@ create table item_codes (
 		on delete cascade 
 		on update cascade
 );
+create index item_codes_indx1 on item_codes(item);
+create index item_codes_indx2 on item_codes(code);
 
 create sequence payment_methods_seq;
 create table payment_methods (
@@ -58,10 +61,30 @@ create table sales_items (
 	price numeric not null
 );
 
-insert into items select nextval('items_seq'),item,descrip2,onhand,unitmeasre,price from inv where descrip2 != '' and unitmeasre !='';
+create table barcodes ( code text, item text );
 
-insert into item_codes select code from items;
-update items set code = trim(both ' ' from code)
+CREATE FUNCTION so_qty(text) RETURNS real AS '
+DECLARE
+    ret real;
+    p_item alias for $1;
+BEGIN
+    select into ret qty from soitems where item = $1;
+    IF NOT FOUND THEN
+       ret := 0;
+    END IF;
+    return ret;
+END;'
+   language 'plpgsql';
+
+
+create table  soitems ( item text, qty real );
+
+create index soitems_indx1 on soitems(item);
+
+-- insert into items select nextval('items_seq'),item,descrip2,onhand,unitmeasre,price from inv where descrip2 != '' and unitmeasre !='';
+
+-- insert into item_codes select code from items;
+-- update items set code = trim(both ' ' from code)
 
 
 

@@ -104,14 +104,26 @@ BEGIN_EVENT_TABLE( item_lookup_list_ctrl, wxListCtrl)
 END_EVENT_TABLE()
 
 
-item_lookup_panel::item_lookup_panel( item_lookup_dialog *parent ) :
+item_lookup_panel::item_lookup_panel( item_lookup_dialog *parent,wxString message ) :
 	wxPanel( parent,-1 ),
 	parent_(parent),
 	item_id_( 0 )
 {
-	wxLayoutConstraints *c = new wxLayoutConstraints;
+	wxLayoutConstraints *c;
+
+	c = new wxLayoutConstraints;
 	c->top.SameAs(this, wxTop );
 	c->left.SameAs(this,wxLeft);
+	c->width.AsIs();
+	c->height.AsIs();
+
+	wxStaticText *msg = new wxStaticText(this, -1,message);
+	msg->SetConstraints(c);
+
+
+	c = new wxLayoutConstraints;
+	c->bottom.SameAs(msg,wxBottom );
+	c->left.SameAs(msg,wxRight);
 	c->width.AsIs();
 	c->height.AsIs();
 
@@ -154,12 +166,40 @@ item_lookup_panel::select(){
 	if ( code.GetChar(0) == '~' ) {
 		code = code.Mid(1);
 	}
+	tmplsql::handle h;
 	*h << "SELECT id from items where id in ( select item from item_codes where code = " << tmplsql::rdms::quote( code.c_str(),true ) << ")";
 	tmplsql::rdms::result_set rs = (*h).select();
 	tmplsql::rdms::result_set::rows_iterator row = rs.begin();
 	if ( row != rs.end() ){
 		item_id_ = atoi( row[0] );
 	} else {
+		item_lookup_dialog *dialog = new item_lookup_dialog( this,"Item not found!\nIf barcode enter corresponding ");
+		dialog->Centre();
+		dialog->ShowModal();
+		item itm = dialog->get_item();
+		delete dialog;
+		if ( itm.is_set() ) {
+			*h << "insert into item_codes ( code,item ) values ( "
+			   << tmplsql::rdms::quote( itm.code.c_str(),true )
+			   << ","
+			   << tmplsql::rdms::quote( code.c_str(),true )
+			   << ")";
+			if ( ! h->exec() ){
+				item_id_ = 0;
+				wxString str;
+				str << "Unable to exec!\n" << h->error_msg().c_str() << "\n";
+				wxMessageBox(str, "Error", wxICON_HAND | wxOK , this );
+			} else {
+				item_id_ = itm.get_id();
+			}
+			*h << "insert into barcodes ( code, item ) values ( "
+			   << tmplsql::rdms::quote( code.c_str(),true )
+			   << ","
+			   << tmplsql::rdms::quote( itm.code.c_str(),true )
+			   << ")"; 
+			h->exec();
+		}
+
 		std::cerr << "SQL Query failed!:\n"
 			  << "SELECT id from items where id in ( select item from item_codes where code = " 
 			  << tmplsql::rdms::quote( code.c_str(),true ) << ")\n";
@@ -170,8 +210,8 @@ item_lookup_panel::select(){
 void
 item_lookup_panel::refresh(){
 	list_ctrl_->DeleteAllItems();
-
-	*h  << "SELECT code,(select descrip from items where items.id = item_codes.item) from item_codes where code like '"
+	tmplsql::handle h;
+	*h << "SELECT code,(select descrip from items where items.id = item_codes.item) from item_codes where code like '"
 	    << tmplsql::rdms::quote( item_ctrl_->GetValue().Upper().c_str(),false ) << "%'  order by code limit 30";
 
 	tmplsql::rdms::result_set rs = (*h).select();

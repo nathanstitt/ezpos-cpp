@@ -9,11 +9,11 @@
 
 
 
-item_lookup_dialog::item_lookup_dialog( wxWindow *parent ) :
+item_lookup_dialog::item_lookup_dialog( wxWindow *parent , wxString message ) :
 	wxDialog(parent,-1,"Enter Item #",wxDefaultPosition,wxSize(400,200) )
 
 {
-	panel_ = new item_lookup_panel( this );
+	panel_ = new item_lookup_panel( this,message );
 
 
 }

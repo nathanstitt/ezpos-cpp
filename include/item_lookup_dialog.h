@@ -19,7 +19,7 @@ class item_lookup_panel;
 class item_lookup_dialog : public wxDialog {
 
 public:
-	item_lookup_dialog(wxWindow *parent);
+	item_lookup_dialog(wxWindow *parent,wxString message = "" );
 	item get_item();
 private:
 

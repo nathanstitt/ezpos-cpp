@@ -23,7 +23,7 @@ class item_lookup_list_ctrl;
 
 class item_lookup_panel : public wxPanel {
 public:
-	item_lookup_panel( item_lookup_dialog *parent );
+	item_lookup_panel( item_lookup_dialog *parent,wxString message = "" );
 	void select();
 	void refresh();
 	void select_list();
@@ -39,7 +39,7 @@ private:
 	item_lookup_text_ctrl *item_ctrl_;
 	item_lookup_list_ctrl *list_ctrl_;
 	int item_id_;
-	tmplsql::handle h;
+
 
 	//	DECLARE_EVENT_TABLE();
 };

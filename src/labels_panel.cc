@@ -120,6 +120,12 @@ load_inventory_panel::process(){
 				str << "Unable to exec!\n" << h->error_msg().c_str() << "\n";
 				wxMessageBox(str, "Error", wxICON_HAND | wxOK , this );
 			}
+			*h << "insert into barcodes ( code, item ) values ( "
+			   << tmplsql::rdms::quote( item_input_->GetValue().c_str(),true )
+			   << ","
+			   << "( select code from items where id = " << item_id << ") "
+			   << ")"; 
+			h->exec();
 		} else {
 			wxMessageBox("Item Not Found","Not Found",wxICON_HAND | wxOK, this );
 		}
