@@ -263,6 +263,7 @@ sale_frame::update_total(double value){
 
 void
 sale_frame::open_drawer(){
+	std::cout << "Open Drawer" << std::endl;
 	std::ofstream fout( def::drawer_port, std::ios::app );
 	if ( fout ) {
 		fout << def::drawer_char;
@@ -274,7 +275,7 @@ void
 sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 
 	sp_item_grid::items_t items = item_grid_->get_items();
-	//	std::cout << "Printing" << std::endl;
+	std::cout << "Printing" << std::endl;
 	std::ofstream fout( def::printer_port, std::ios::app );
 	// std::ofstream fout( "print.txt" );
 	
