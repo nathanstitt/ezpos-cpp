@@ -119,13 +119,13 @@ void
 sale_frame::finalize_sale(){
 	payment_dialog *payment = new payment_dialog( this , (item_grid_->total() * tax_rate ) + item_grid_->total() );
 	if ( payment->ShowModal() == wxOK ){
-		if (  this->save_items( payment->get_method() ) ) {
-			if ( wxMessageBox("Print Receipt?",
-                              "Print Receipt?",
-                               wxYES_NO | wxICON_QUESTION ) == wxYES ) {
+// 		if (  this->save_items( payment->get_method() ) ) {
+// 			if ( wxMessageBox("Print Receipt?",
+//                               "Print Receipt?",
+//                                wxYES_NO | wxICON_QUESTION ) == wxYES ) {
 				this->print_recipt( payment->get_method(),payment->get_amount() );
-			}
-		}
+// 			}
+// 		}
 		item_grid_->clear();
 	}
 	payment->Destroy();
