@@ -15,6 +15,7 @@
 
 #include <wx/wx.h>
 #include <wx/grid.h>
+#include <wx/thread.h>
 
 class inventory_frame;
 class inv_item_grid;
@@ -22,7 +23,7 @@ class inventory_panel : public wxPanel {
 
 public:
 	inventory_panel( inventory_frame *parent );
-	void update_total( int row );
+	void sync_row( int row );
 	int find( const wxString& item );
 	int find();
 private:
@@ -30,6 +31,8 @@ private:
 	void fillself();
 	inv_item_grid *grid_;
 	inventory_frame *parent_;
+	wxMutex mutex_;
+
 };
 
 #endif // _INVENTORY_PANEL_H_

@@ -91,11 +91,11 @@ struct pv_item_grid : public wxGrid {
 
 
 		this->SetColSize( 0, (int)(width * .2 ) );
-		this->SetColSize( 1, (int)(width * .35 ) );
+		this->SetColSize( 1, (int)(width * .4 ) );
 		this->SetColSize( 2, (int)(width * .1 ) );
-		this->SetColSize( 3, (int)(width * .08 ) );
-//		this->SetColSize( 4, (int)(width * .08 ) );
-//		this->SetColSize( 5, (int)(width * .1 ) );
+		this->SetColSize( 3, (int)(width * .1 ) );
+		this->SetColSize( 4, (int)(width * .095 ) );
+		this->SetColSize( 5, (int)(width * .1 ) );
 
 		event.Skip();
 
@@ -113,7 +113,7 @@ struct pv_item_grid : public wxGrid {
 						long qty;
 						val.ToLong(&qty);
 						++qty;
-						this->SetCellValue( row,4, wxString::Format("%i",qty ) );
+						this->SetCellValue( row,4, wxString::Format("%li",qty ) );
 						parent_->update_total();
 					}
 				}
@@ -126,7 +126,7 @@ struct pv_item_grid : public wxGrid {
 						long qty;
 						val.ToLong(&qty);
 						--qty;
-						this->SetCellValue( row,4, wxString::Format("%i",qty ) );
+						this->SetCellValue( row,4, wxString::Format("%li",qty ) );
 						parent_->update_total();
 					}
 

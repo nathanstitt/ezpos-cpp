@@ -253,7 +253,7 @@ sale_frame::print_recipt( const wxString& payment_method , double amount_rec ){
 
 	sp_item_grid::items_t items = item_grid_->get_items();
 
-	std::ofstream fout( "/dev/ttyS1", std::ios::app );
+	std::ofstream fout( "/dev/ttyS0", std::ios::app );
 //	std::ofstream fout( "print.txt" );
 	double total = 0;
 	if ( fout ) {

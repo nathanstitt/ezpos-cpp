@@ -19,6 +19,7 @@
 #include <fstream>
 
 
+
 struct inv_int_cell_editor : public wxGridCellNumberEditor  {
         inv_int_cell_editor( inventory_panel *parent ) :
 		wxGridCellNumberEditor(),
@@ -27,21 +28,42 @@ struct inv_int_cell_editor : public wxGridCellNumberEditor  {
 
          }
 
-	virtual void BeginEdit(int row, int col, wxGrid* grid){
-		Text()->SetValue(wxEmptyString);
-		Text()->SetInsertionPointEnd();
-		Text()->SetFocus();
-       	}
+// 	virtual void BeginEdit(int row, int col, wxGrid* grid){
+// 		Text()->SetValue(wxEmptyString);
+// 		Text()->SetInsertionPointEnd();
+// 		Text()->SetFocus();
+//        	}
 
 
    	virtual bool EndEdit(int row, int col, wxGrid* grid) {
 		bool ret_val = wxGridCellNumberEditor::EndEdit( row,col,grid );
- 		parent_->update_total(row);
+ 		parent_->sync_row(row);
 		return ret_val;
 	}
+	inv_int_cell_editor* Clone() const {
+		return new inv_int_cell_editor( parent_ );
+	}
 	inventory_panel *parent_;
-	
 };
+
+struct inv_text_cell_editor : public wxGridCellTextEditor {
+	inv_text_cell_editor( inventory_panel *parent ):
+		wxGridCellTextEditor(),
+		parent_(parent) {
+	}
+		
+   	virtual bool EndEdit(int row, int col, wxGrid* grid) {
+		bool ret_val = wxGridCellTextEditor::EndEdit( row,col,grid );
+ 		parent_->sync_row(row);
+		return ret_val;
+	}
+
+	inv_text_cell_editor *Clone(){
+		return new inv_text_cell_editor(parent_);
+	}
+	inventory_panel *parent_;
+};
+
 
 
 struct inv_item_grid : public wxGrid {
@@ -60,10 +82,10 @@ struct inv_item_grid : public wxGrid {
 	void resize(){
 		int width = parent_->GetClientSize().GetWidth();
 		this->SetColSize( 0, (int)(width * .1 ) );
-		this->SetColSize( 1, (int)(width * .2 ) );
-		this->SetColSize( 2, (int)(width * .4 ) );
-		this->SetColSize( 3, (int)(width * .1 ) );
-		this->SetColSize( 4, (int)(width * .2 ) );
+		this->SetColSize( 1, (int)(width * .15 ) );
+		this->SetColSize( 2, (int)(width * .5 ) );
+		this->SetColSize( 3, (int)(width * .08 ) );
+		this->SetColSize( 4, (int)(width * .15 ) );
 	}
 
 	void on_key( wxKeyEvent& event ) {
@@ -73,28 +95,27 @@ struct inv_item_grid : public wxGrid {
 			case WXK_NUMPAD_ADD:
 				{
 					int row = this->GetGridCursorRow();
-					wxString val = this->GetCellValue(row,4);
+					wxString val = this->GetCellValue(row,0);
 					if ( ! val.empty() ) {
-						long qty;
+						long int qty;
 						val.ToLong(&qty);
 						++qty;
-						this->SetCellValue( row,0, wxString::Format("%i",qty ) );
-						parent_->update_total( row );
+						this->SetCellValue( row,0, wxString::Format("%li",qty ) );
+						parent_->sync_row( row );
 					}
 				}
 				break;
 			case WXK_NUMPAD_SUBTRACT:
 				{
 					int row = this->GetGridCursorRow();
-					wxString val = this->GetCellValue(row,4);
+					wxString val = this->GetCellValue(row,0);
 					if ( ! val.empty() ) {
-						long qty;
+						long int qty;
 						val.ToLong(&qty);
 						--qty;
-						this->SetCellValue( row,0, wxString::Format("%i",qty ) );
-						parent_->update_total( row );
+						this->SetCellValue( row,0, wxString::Format("%li",qty ) );
+						parent_->sync_row( row );
 					}
-
 				}
 				break;
  			case '~':
@@ -109,7 +130,7 @@ struct inv_item_grid : public wxGrid {
 
 
 BEGIN_EVENT_TABLE( inv_item_grid, wxGrid )
- 	EVT_SIZE( inv_item_grid::on_size )
+	EVT_SIZE( inv_item_grid::on_size )
 	EVT_KEY_DOWN( inv_item_grid::on_key )
 END_EVENT_TABLE()
 
@@ -144,17 +165,29 @@ inventory_panel::inventory_panel( inventory_frame *parent ) :
 	c->bottom.SameAs( this, wxBottom );
 	grid_->SetConstraints(c);
 	grid_->resize();
+	
 	this->SetAutoLayout( TRUE );
 	this->fillself();
 }
 
 void
-inventory_panel::update_total( int row ){
-	
+inventory_panel::sync_row( int row ){
+	tmplsql::handle h;
+	*h << "update items set descrip=" <<  tmplsql::rdms::quote( grid_->GetCellValue( row,2 ).c_str() )
+	   << ",onhand=" <<  tmplsql::rdms::quote( grid_->GetCellValue( row,0 ).c_str() )
+	   << ",um=" <<  tmplsql::rdms::quote( grid_->GetCellValue( row,3 ).c_str() )
+	   << ",price=" <<  tmplsql::rdms::quote( grid_->GetCellValue( row,4 ).c_str() )
+	   << " where code = " <<  tmplsql::rdms::quote( grid_->GetCellValue( row,1 ).c_str() );
 
+	if ( ! h->exec() ){
+		wxString str = "Error Saving Data\n";
+		str += h->current_statement().c_str();
+		wxMessageBox(str, "Error.", wxICON_HAND | wxOK , this );
+	}
 }
 int
 inventory_panel::find(){
+	wxMutexLocker lock(mutex_);
 	int ret_val = -1;
 	wxTextEntryDialog dialog(this, "Find Item Number", "Enter Item Number to find",	 "", wxOK | wxCANCEL);
 	if (dialog.ShowModal() == wxID_OK) {
@@ -177,18 +210,33 @@ inventory_panel::find(){
 
 int
 inventory_panel::add_item( const wxString& qty, const wxString& code, const wxString& descrip, const wxString& um, const wxString& price ){
+	wxMutexLocker lock(mutex_);
 	grid_->InsertRows();
+
 	grid_->SetCellValue( 0, 0, qty );
 	grid_->SetCellEditor( 0, 0, new inv_int_cell_editor( this ) );
+	grid_->SetCellAlignment( wxALIGN_CENTRE, 0, 0 );
+
 	grid_->SetCellValue( 0, 1, code );
+	grid_->SetCellEditor( 0, 1, new inv_text_cell_editor(this ) );
+
 	grid_->SetCellValue( 0, 2, descrip );
+	grid_->SetCellEditor( 0, 2, new inv_text_cell_editor(this ) );
+
 	grid_->SetCellValue( 0, 3, um );
+	grid_->SetCellEditor( 0, 3, new inv_text_cell_editor(this ) );
+	grid_->SetCellAlignment( wxALIGN_CENTRE, 0, 3 );
+
 	grid_->SetCellValue( 0, 4, price );
+	grid_->SetCellEditor( 0, 4, new inv_text_cell_editor(this ) );
+	grid_->SetCellAlignment( wxALIGN_RIGHT, 0, 4 );
+
 	return 0;
 }
 
 int
 inventory_panel::find( const wxString& item ){
+	wxMutexLocker lock(mutex_);
 	wxString str=item;
 	if ( item.Last() != '*' ){
 		str += "*";
@@ -211,11 +259,13 @@ void
 inventory_panel::fillself(){
 	tmplsql::handle h;
 	*h << "select onhand,code,descrip,um,price from items where onhand <> 0 order by code desc";
+
 	tmplsql::rdms::result_set rs = (*h).select();
 	tmplsql::rdms::result_set::rows_iterator row = rs.begin();
 
 	while ( row != rs.end() ){
-		this->add_item( row[0],row[1],row[2],row[3],row[4] );
+		float price = tmplsql::lexical_cast<float>(row[4]);
+		this->add_item( row[0],row[1],row[2],row[3],wxString::Format("%.2f",price )  );
 		++row;
 	}
 }
