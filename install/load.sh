@@ -62,7 +62,9 @@ if  [ x$SONO != x ]; then
 
     psql ezpos -a -c "delete from soitems"
 
-    psql ezpos -a -c "insert into soitems select item,qtyord from sotran where from sono = '$SONO'"
+    psql ezpos -a -c "update sotran set sono = trim(both ' ' from sono)"
+
+    psql ezpos -a -c "insert into soitems select item,qtyord from sotran where sono = '$SONO'"
 
     echo $LINE
     echo "Now updateing on hand quantity -- this will also take a (very) long time"

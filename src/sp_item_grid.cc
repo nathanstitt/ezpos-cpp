@@ -161,8 +161,7 @@ sp_item_grid::sp_item_grid( sale_frame *parent,int id ) :
 	// (100 rows and 10 columns in this example)
 	grid_->CreateGrid( 0,6  );
 	grid_->SetLabelSize(wxVERTICAL, 0);
- 	grid_->SetLabelSize(wxHORIZONTAL, 20);
-	grid_->SetColLabelSize(20);
+ 
 	grid_->SetColLabelValue(0, "Item");
  	grid_->SetColLabelValue(1, "Description");
  	grid_->SetColLabelValue(2, "U/M");
