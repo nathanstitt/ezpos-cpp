@@ -268,7 +268,7 @@ sale_frame::open_drawer(){
 	std::cout << "Open Drawer" << std::endl;
 	std::ofstream fout( def::drawer_port );
 	if ( fout ) {
-		fout << def::drawer_char;
+	   fout << def::drawer_char << std::endl;
 	}
 	fout.close();
 }
@@ -283,10 +283,18 @@ sale_frame::print_recipt( const std::string& sale_id, const wxString& payment_me
 
 	double total = 0;
 	if ( fout ) {
+<<<<<<< sale_frame.cc
+                fout << "            ALLMED" << std::endl;
+		fout << " 12412, 40 Hwy Independance, MO 64055" << std::endl;
+		fout << "        www.allmed.net" << std::endl;
+		fout << "        (816) 350-2113" << std::endl << std::endl;
+		
+=======
 		fout << "             Alliance Medical" << std::endl;
 		fout << "              (888) 633-6908" << std::endl;
 		fout << "              www.allmed.net" << std::endl;
 		fout << "#" << sale_id << std::endl;
+>>>>>>> 1.26
 		time_t now =  time(NULL);
 
 		struct tm* t;
@@ -302,7 +310,11 @@ sale_frame::print_recipt( const std::string& sale_id, const wxString& payment_me
 		fout.width( 40 - ( day_width ) );
 		fout <<  buf << std::endl;
 
+<<<<<<< sale_frame.cc
+		fout << "-------------------------------------" << std::endl;
+=======
 		fout << "----------------------------------------" << std::endl;
+>>>>>>> 1.26
 
 		
 		for ( sp_item_grid::items_t::const_iterator item = items.begin(); items.end() != item; item++ ){
@@ -311,10 +323,19 @@ sale_frame::print_recipt( const std::string& sale_id, const wxString& payment_me
 			fout.fill(' ');
 			fout.width(15);
 			fout << (*item).code;
+<<<<<<< sale_frame.cc
+			fout << (*item).descrip.Left(24) 
+			     << std::endl;
+=======
+>>>>>>> 1.26
 
+<<<<<<< sale_frame.cc
+		        fout.width(16);
+=======
 			fout << (*item).descrip.Left(25) << std::endl;
 	
 			fout.width(16);
+>>>>>>> 1.26
 			fout << (*item).um;
 			fout.width(10);
 			fout.setf(std::ios::fixed, std::ios::floatfield);
@@ -338,11 +359,15 @@ sale_frame::print_recipt( const std::string& sale_id, const wxString& payment_me
 
 			total += ( item->price * item->qty );
 		}
+<<<<<<< sale_frame.cc
+		fout << "---------------------------------------";
+=======
 		fout << "----------------------------------------";
+>>>>>>> 1.26
 		fout << std::endl << std::endl;
 
 		fout << "SUB TOTAL";
-		fout.width(31);
+		fout.width(30);
 		fout.setf(std::ios::fixed, std::ios::floatfield);
 		fout.setf(std::ios::right,  std::ios::adjustfield );
 		fout.precision(2);
@@ -360,7 +385,7 @@ sale_frame::print_recipt( const std::string& sale_id, const wxString& payment_me
 		total = ( total * def::tax_rate ) + total;
 
 		fout << "TOTAL";
-		fout.width(35);
+		fout.width(34);
 		fout.setf(std::ios::fixed, std::ios::floatfield);
 		fout.setf(std::ios::right,  std::ios::adjustfield );
 		fout.precision(2);
